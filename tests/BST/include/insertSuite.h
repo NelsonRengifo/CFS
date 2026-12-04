@@ -1,28 +1,53 @@
 #pragma once
 
 #include "BST.h"
-#include "../include/jobGenerator.h"
-#include "../include/validateTreeTraversal.h"
-#include <vector>
-#include <array>
-#include <algorithm>
-#include <random>
+#include "jobGenerator.h"
+#include "validateTree.h"
 #include <iostream>
 
-bool testInsertAllNodesWithIdenticalVruntimes();
-bool testRightLeftRotation();
-bool testRootRightLeftRotation();
-bool testLeftRightRotation();
-bool testRootLeftRightRotation();
-bool testRightRightRotation();
-bool testRootRightRightRotation();
-bool testLeftLeftRotation();
-bool testRootLeftLeftRotation();
-bool testNodeParentPointerTraversal();
-bool testInsertingSingleNode();
-bool testInsertMultipleNodesAscending();
-bool testInsertMultipleNodesDescending();
-bool testInsertMultipleNodesBranching();
-bool testInsertMultipleNodesVruntimeAscending();
-bool testInsertMultipleNodesVruntimeDescending();
-bool testInsertMultipleNodesVruntimeBranching();
+/*
+    Rotation Tests
+*/
+
+bool testRLRotationDeepInTreeWithLeftSubtree();
+bool testRLRotationDeepInTreeWithRightSubtree();
+bool testRLRotationAtRootWithLeftSubtree();
+bool testRLRotationAtRootWithRightSubtree();
+bool testRLRotationDeepInTree();
+bool testRLRotationAtRoot();
+bool testLRRotationDeepInTreeWithRightSubtree();
+bool testLRRotationDeepInTreeWithLeftSubtree();
+bool testLRRotationAtRootWithRightSubtree();
+bool testLRRotationAtRootWithLeftSubtree();
+bool testLRRotationDeepInTree();
+bool testLRRotationAtRoot();
+bool testRRRotationDeepInTreeLeftOfParentWithSubtree();
+bool testRRRotationDeepInTreeRightOfParentWithSubtree();
+bool testLLRotationDeepInTreeRightOfParentWithSubtree();
+bool testLLRotationDeepInTreeLeftOfParentWithSubtree();
+bool testRRRotationDeepInTreeLeftOfParent();
+bool testRRRotationDeepInTreeRightOfParent();
+bool testLLRotationDeepInTreeRightOfParent();
+bool testLLRotationDeepInTreeLeftOfParent();
+bool testLLRotationAtRoot();
+bool testRRRotationAtRoot();
+bool testLLRotationAtRootWithSubtree();
+bool testRRRotationAtRootWithSubtree();
+
+/*
+    Insertion Tests
+*/
+
+bool testInsertMaintainsAVLBalance();
+bool testInsertMaintainsParentPointers();
+bool testInsertDuplicateVruntime();
+bool testInsertIntoEmptyTree();
+bool testInsertLeftChild();
+bool testInsertRightChild();
+
+/*
+    Stress Tests
+*/
+
+bool testInsertLargeNumberOfNodesRandomVruntime();
+bool testInsertLargeNumberOfNodesSameVruntime();

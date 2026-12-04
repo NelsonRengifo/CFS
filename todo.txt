@@ -5,12 +5,9 @@ TODO:
     - Red-Black Tree Test Suite
 
 Optimization features:
-    - Add a pointer to BST that tracks the next runnable job for O(1) look up time.
-
-WARNING: 
-    - Make sure you update parent during remove method as well.
+    - Add a pointer to BST that tracks the next runnable job for O(1) look up time
+    - Refactor the places where you call BalanceTree() to avoid pasting it around
 
 CURRENT:
-    - Rebalancing After Deletion. Understand how it works and how to proceed.
+    - Stress testing
     
-        

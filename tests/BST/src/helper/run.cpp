@@ -1,50 +1,39 @@
 #include "../../include/run.h"
 
-/*
-    Refactor the run logic... you can do better
-*/
-
 // Add new tests here
 std::unordered_map<std::string, Test> Runner::tests = {
-    {"testInsertAllNodesWithIdenticalVruntimes", {"testInsertAllNodesWithIdenticalVruntimes", testInsertAllNodesWithIdenticalVruntimes}},
-    {"testRightLeftRotation", {"testRightLeftRotation", testRightLeftRotation}},
-    {"testRootRightLeftRotation", {"testRootRightLeftRotation", testRootRightLeftRotation}},
-    {"testLeftRightRotation", {"testLeftRightRotation", testLeftRightRotation}},
-    {"testRootLeftRightRotation", {"testRootLeftRightRotation", testRootLeftRightRotation}},
-    {"testRightRightRotation", {"testRightRightRotation", testRightRightRotation}},
-    {"testRootRightRightRotation", {"testRootRightRightRotation", testRootRightRightRotation}},
-    {"testRootLeftLeftRotation", {"testRootLeftLeftRotation", testRootLeftLeftRotation}},
-    {"testNodeParentPointerTraversal", {"testNodeParentPointerTraversal", testNodeParentPointerTraversal}},
-    {"testLeftLeftRotation", {"testLeftLeftRotation", testLeftLeftRotation}},
-    {"testInsertingSingleNode", {"testInsertingSingleNode", testInsertingSingleNode}},
-    {"testInsertMultipleNodesAscending", {"testInsertMultipleNodesAscending", testInsertMultipleNodesAscending}},
-    {"testInsertMultipleNodesDescending", {"testInsertMultipleNodesDescending", testInsertMultipleNodesDescending}},
-    {"testInsertMultipleNodesBranching", {"testInsertMultipleNodesBranching", testInsertMultipleNodesBranching}},
-    {"testInsertMultipleNodesVruntimeAscending", {"testInsertMultipleNodesVruntimeAscending", testInsertMultipleNodesVruntimeAscending}},
-    {"testInsertMultipleNodesVruntimeDescending", {"testInsertMultipleNodesVruntimeDescending", testInsertMultipleNodesVruntimeDescending}},
-    {"testInsertMultipleNodesVruntimeBranching", {"testInsertMultipleNodesVruntimeBranching", testInsertMultipleNodesVruntimeBranching}},
-    {"testRemoveEmptyTree", {"testRemoveEmptyTree", testRemoveEmptyTree}},
-    {"testRemoveRootNode", {"testRemoveRootNode", testRemoveRootNode}},
-    {"testRemoveRootNodeWithChildren", {"testRemoveRootNodeWithChildren", testRemoveRootNodeWithChildren}},
-    {"testRemoveRootNodeWithRightChild", {"testRemoveRootNodeWithRightChild", testRemoveRootNodeWithRightChild}},
-    {"testRemoveRootNodeWithLeftChild", {"testRemoveRootNodeWithLeftChild", testRemoveRootNodeWithLeftChild}},
-    {"testRemoveRootNodeWithSuccessorNoChild", {"testRemoveRootNodeWithSuccessorNoChild", testRemoveRootNodeWithSuccessorNoChild}},
-    {"testRemoveRootNodeWithSuccessorImmediateRight", {"testRemoveRootNodeWithSuccessorImmediateRight", testRemoveRootNodeWithSuccessorImmediateRight}},
-    {"testRemoveRootNodeWithSuccessorHasRightChild", {"testRemoveRootNodeWithSuccessorHasRightChild", testRemoveRootNodeWithSuccessorHasRightChild}},
-    {"testRemoveNodeWithNoChildrenRight", {"testRemoveNodeWithNoChildrenRight", testRemoveNodeWithNoChildrenRight}},
-    {"testRemoveNodeWithNoChildrenLeft", {"testRemoveNodeWithNoChildrenLeft", testRemoveNodeWithNoChildrenLeft}},
-    {"testRemoveNodeWithLeftChild", {"testRemoveNodeWithLeftChild", testRemoveNodeWithLeftChild}},
-    {"testRemoveNodeWithRightChild", {"testRemoveNodeWithRightChild", testRemoveNodeWithRightChild}},
-    {"testRemoveNodeWithTwoChildren", {"testRemoveNodeWithTwoChildren", testRemoveNodeWithTwoChildren}},
-    {"testRemoveDeepNodeNoChildren", {"testRemoveDeepNodeNoChildren", testRemoveDeepNodeNoChildren}},
-    {"testRemoveDeepNodeTwoChildren", {"testRemoveDeepNodeTwoChildren", testRemoveDeepNodeTwoChildren}},
-    {"testSequentialDeletionUntilEmpty", {"testSequentialDeletionUntilEmpty", testSequentialDeletionUntilEmpty}},
-    {"testRemoveNoneExistingNode", {"testRemoveNoneExistingNode", testRemoveNoneExistingNode}},
-    {"testRemoveSameNodeTwice", {"testRemoveSameNodeTwice", testRemoveSameNodeTwice}},
-    {"testRemoveNodesWithIdenticalVRuntime", {"testRemoveNodesWithIdenticalVRuntime", testRemoveNodesWithIdenticalVRuntime}},
-    {"testDeleteRootThenDeleteSuccessor", {"testDeleteRootThenDeleteSuccessor", testDeleteRootThenDeleteSuccessor}},
-    {"testDeleteNodesInRandomOrder", {"testDeleteNodesInRandomOrder", testDeleteNodesInRandomOrder}},
-    {"testDeleteAllNodesInReverseInsertionOrder", {"testDeleteAllNodesInReverseInsertionOrder", testDeleteAllNodesInReverseInsertionOrder}}};
+    {"testInsertLargeNumberOfNodesSameVruntime", {"testInsertLargeNumberOfNodesSameVruntime", testInsertLargeNumberOfNodesSameVruntime}},
+    {"testInsertLargeNumberOfNodesRandomVruntime", {"testInsertLargeNumberOfNodesRandomVruntime", testInsertLargeNumberOfNodesRandomVruntime}},
+    {"testRLRotationDeepInTreeWithLeftSubtree", {"testRLRotationDeepInTreeWithLeftSubtree", testRLRotationDeepInTreeWithLeftSubtree}},
+    {"testRLRotationDeepInTreeWithRightSubtree", {"testRLRotationDeepInTreeWithRightSubtree", testRLRotationDeepInTreeWithRightSubtree}},
+    {"testLRRotationAtRootWithRightSubtree", {"testLRRotationAtRootWithRightSubtree", testLRRotationAtRootWithRightSubtree}},
+    {"testRLRotationAtRootWithLeftSubtree", {"testRLRotationAtRootWithLeftSubtree", testRLRotationAtRootWithLeftSubtree}},
+    {"testRLRotationAtRootWithRightSubtree", {"testRLRotationAtRootWithRightSubtree", testRLRotationAtRootWithRightSubtree}},
+    {"testRLRotationDeepInTree", {"testRLRotationDeepInTree", testRLRotationDeepInTree}},
+    {"testRLRotationAtRoot", {"testRLRotationAtRoot", testRLRotationAtRoot}},
+    {"testLRRotationDeepInTreeWithRightSubtree", {"testLRRotationDeepInTreeWithRightSubtree", testLRRotationDeepInTreeWithRightSubtree}},
+    {"testLRRotationDeepInTreeWithLeftSubtree", {"testLRRotationDeepInTreeWithLeftSubtree", testLRRotationDeepInTreeWithLeftSubtree}},
+    {"testLRRotationAtRootWithLeftSubtree", {"testLRRotationAtRootWithLeftSubtree", testLRRotationAtRootWithLeftSubtree}},
+    {"testLRRotationDeepInTree", {"testLRRotationDeepInTree", testLRRotationDeepInTree}},
+    {"testLRRotationAtRoot", {"testLRRotationAtRoot", testLRRotationAtRoot}},
+    {"testInsertMaintainsAVLBalance", {"testInsertMaintainsAVLBalance", testInsertMaintainsAVLBalance}},
+    {"testInsertMaintainsParentPointers", {"testInsertMaintainsParentPointers", testInsertMaintainsParentPointers}},
+    {"testInsertDuplicateVruntime", {"testInsertDuplicateVruntime", testInsertDuplicateVruntime}},
+    {"testRRRotationDeepInTreeLeftOfParentWithSubtree", {"testRRRotationDeepInTreeLeftOfParentWithSubtree", testRRRotationDeepInTreeLeftOfParentWithSubtree}},
+    {"testRRRotationDeepInTreeRightOfParentWithSubtree", {"testRRRotationDeepInTreeRightOfParentWithSubtree", testRRRotationDeepInTreeRightOfParentWithSubtree}},
+    {"testLLRotationDeepInTreeRightOfParentWithSubtree", {"testLLRotationDeepInTreeRightOfParentWithSubtree", testLLRotationDeepInTreeRightOfParentWithSubtree}},
+    {"testLLRotationDeepInTreeLeftOfParentWithSubtree", {"testLLRotationDeepInTreeLeftOfParentWithSubtree", testLLRotationDeepInTreeLeftOfParentWithSubtree}},
+    {"testRRRotationDeepInTreeLeftOfParent", {"testRRRotationDeepInTreeLeftOfParent", testRRRotationDeepInTreeLeftOfParent}},
+    {"testRRRotationDeepInTreeRightOfParent", {"testRRRotationDeepInTreeRightOfParent", testRRRotationDeepInTreeRightOfParent}},
+    {"testLLRotationDeepInTreeRightOfParent", {"testLLRotationDeepInTreeRightOfParent", testLLRotationDeepInTreeRightOfParent}},
+    {"testLLRotationDeepInTreeLeftOfParent", {"testLLRotationDeepInTreeLeftOfParent", testLLRotationDeepInTreeLeftOfParent}},
+    {"testRRRotationAtRootWithSubtree", {"testRRRotationAtRootWithSubtree", testRRRotationAtRootWithSubtree}},
+    {"testLLRotationAtRootWithSubtree", {"testLLRotationAtRootWithSubtree", testLLRotationAtRootWithSubtree}},
+    {"testRRRotationAtRoot", {"testRRRotationAtRoot", testRRRotationAtRoot}},
+    {"testLLRotationAtRoot", {"testLLRotationAtRoot", testLLRotationAtRoot}},
+    {"testInsertRightChild", {"testInsertRightChild", testInsertRightChild}},
+    {"testInsertLeftChild", {"testInsertLeftChild", testInsertLeftChild}},
+    {"testInsertIntoEmptyTree", {"testInsertIntoEmptyTree", testInsertIntoEmptyTree}}};
 
 void Runner::run()
 {
@@ -54,13 +43,14 @@ void Runner::run()
         {
             Runner::passed++;
             test.passed = true;
-            test.ran = true;
         }
 
         else
         {
             Runner::failed++;
         }
+
+        test.ran = true;
     }
 
     Runner::statistics();

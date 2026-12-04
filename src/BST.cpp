@@ -2,17 +2,14 @@
 
 // WARNING: You must update a node's vruntime when the job's vruntime changes.
 
-Node::Node(Job *job, unsigned int weight) : vruntime(job->getvruntime()), weight(weight), left(nullptr), right(nullptr), parent(nullptr)
-{
-    this->job = job;
-}
+Node::Node(Job *job, unsigned int weight) : job(job), vruntime(job->getvruntime()), weight(weight), left(nullptr), right(nullptr), parent(nullptr) {}
 
 void Node::setParent(Node *parent)
 {
     this->parent = parent;
 }
 
-Node *Node::getParent()
+Node *Node::getParent() const
 {
     return this->parent;
 }
@@ -22,7 +19,7 @@ void Node::setLeft(std::unique_ptr<Node> node)
     this->left = std::move(node);
 }
 
-Node *Node::getLeft()
+Node *Node::getLeft() const
 {
     return left.get();
 }
@@ -32,27 +29,27 @@ void Node::setRight(std::unique_ptr<Node> node)
     this->right = std::move(node);
 }
 
-Node *Node::getRight()
+Node *Node::getRight() const
 {
     return right.get();
 }
 
-unsigned int Node::getWeight()
+unsigned int Node::getWeight() const
 {
     return weight;
 }
 
-unsigned int Node::getvruntime()
+unsigned int Node::getvruntime() const
 {
     return vruntime;
 }
 
-unsigned int Node::getJobId()
+unsigned int Node::getJobId() const
 {
     return job->getId();
 }
 
-Job *Node::getJob()
+Job *Node::getJob() const
 {
     return job;
 }
@@ -67,11 +64,9 @@ std::unique_ptr<Node> &Node::getRightOwner()
     return right;
 }
 
-// ----------------------------------------------------------------
-
 BST::BST() : root(nullptr), totalWeight(0), size(0) {}
 
-int BST::height(Node *node)
+int BST::height(const Node *node) const
 {
     if (!node)
     {
@@ -81,12 +76,12 @@ int BST::height(Node *node)
     return 1 + std::max(height(node->getLeft()), height(node->getRight()));
 }
 
-int BST::balanceFactor(Node *node)
+int BST::balanceFactor(const Node *node) const
 {
     return height(node->getLeft()) - height(node->getRight());
 }
 
-Direction BST::compare(Job *job, Node *currNode)
+Direction BST::compare(const Job *job, const Node *currNode) const
 {
     if (job->getvruntime() < currNode->getvruntime())
     {
@@ -112,7 +107,7 @@ Direction BST::compare(Job *job, Node *currNode)
     }
 }
 
-void BST::insert(Job *job, unsigned int weight)
+void BST::insert(Job *job, const unsigned int weight)
 {
     std::unique_ptr<Node> node = std::make_unique<Node>(job, weight);
 
@@ -162,101 +157,80 @@ void BST::insert(Job *job, unsigned int weight)
         curr->setParent(parent);
     }
 
-    while (curr != nullptr)
-    {
-        int factor = balanceFactor(curr);
-
-        if (factor < -1 || factor > 1)
-        {
-            Rotation type = rotation(curr, factor);
-
-            if (type == Rotation::LL || type == Rotation::LR)
-            {
-                rightRotation(curr, type);
-            }
-
-            if (type == Rotation::RR || type == Rotation::RL)
-            {
-                leftRotation(curr, type);
-            }
-        }
-
-        curr = curr->getParent();
-    }
+    balanceTree(curr);
 }
 
 // RR or RL rotation
 void BST::leftRotation(Node *node, const Rotation &type)
 {
-    if (type == Rotation::RL)
+    if (type == Rotation::RL) // Prep for RR rotation
     {
-        // Suppose you inserted 10, 30, 20 (draw the tree)...
+        std::unique_ptr<Node> promoted = std::move(node->getRight()->getLeftOwner());
+        promoted->setParent(node);
 
-        // 1. Store 20 locally
-        std::unique_ptr<Node> twenty = std::move(node->getRight()->getLeftOwner());
-
-        // 2. Store 30 locally
-        std::unique_ptr<Node> thirty = std::move(node->getRightOwner());
-
-        // 3. Set 20's parent to 10 via 30
-        twenty->setParent(thirty->getParent());
-
-        // 4. Move 20 into 10's right (local 20 is no longer available)
-        node->setRight(std::move(twenty));
-
-        // 5. Set 30's parent to be 20 via 10 (use right child)
-        thirty->setParent(node->getRight());
-
-        // 6. Move 30 into 20's right via 10
-        node->getRight()->setRight(std::move(thirty));
-
-        // The subtree is ready for left rotation
-    }
-
-    // Rotation around root
-    if (!node->getParent())
-    {
-        // 1. Save node locally into curr
-        std::unique_ptr<Node> curr = std::move(root);
-
-        // 2. Set curr parent to be the new root (it's right child)
-        curr->setParent(curr->getRight());
-
-        // 3. Set root by getting curr's right child and set the child's parent to nullptr (becomes new tree root)
-        root = std::move(curr->getRightOwner());
-        root->setParent(nullptr);
-
-        // 4. Set the new root's left child to be curr (the old root)
-        root->setLeft(std::move(curr));
-    }
-
-    // Rotation deep in tree
-    else
-    {
-        if (node->getParent()->getLeft() == node)
+        if (promoted->getRight())
         {
-            // 1. Save curr node locally
-            std::unique_ptr<Node> curr = std::move(node->getParent()->getLeftOwner());
-
-            // 2. Set curr's child parent to be curr's parent and set curr's parent to own curr's child
-            curr->getRight()->setParent(curr->getParent());
-            curr->getParent()->setLeft(std::move(curr->getRightOwner()));
-
-            // 3. Set curr as the left child of curr's right child
-            curr->getParent()->getLeft()->setLeft(std::move(curr));
+            promoted->getRight()->setParent(node->getRight());
+            node->getRight()->setLeft(std::move(promoted->getRightOwner()));
         }
 
-        if (node->getParent()->getRight() == node)
+        promoted->setRight(std::move(node->getRightOwner()));
+        promoted->getRight()->setParent(promoted.get());
+        node->setRight(std::move(promoted));
+    }
+
+    if (!node->getParent()) // rotation around root
+    {
+        std::unique_ptr<Node> pivot = std::move(root);
+        pivot->setParent(pivot->getRight());
+        root = std::move(pivot->getRightOwner());
+        root->setParent(nullptr);
+
+        if (root->getLeft())
         {
-            // 1. Save curr node locally
-            std::unique_ptr<Node> curr = std::move(node->getParent()->getRightOwner());
+            root->getLeft()->setParent(pivot.get());
+            pivot->setRight(std::move(root->getLeftOwner()));
+        }
 
-            // 2. Set curr's child parent to be curr's parent and set curr's parent to own curr's child
-            curr->getRight()->setParent(curr->getParent());
-            curr->getParent()->setRight(std::move(curr->getRightOwner()));
+        root->setLeft(std::move(pivot));
+    }
 
-            // 3. Set curr as the right child of curr's right child
-            curr->getParent()->getRight()->setLeft(std::move(curr));
+    else // rotation deep in tree
+    {
+        if (node->getParent()->getLeft() == node) // pivot is to the left of its parent
+        {
+            Node *pivotParent = node->getParent();
+            std::unique_ptr<Node> pivot = std::move(pivotParent->getLeftOwner());
+            std::unique_ptr<Node> promoted = std::move(pivot->getRightOwner());
+            pivot->setParent(promoted.get());
+            promoted->setParent(pivotParent);
+
+            if (promoted->getLeft())
+            {
+                promoted->getLeft()->setParent(pivot.get());
+                pivot->setRight(std::move(promoted->getLeftOwner()));
+            }
+
+            pivotParent->setLeft(std::move(promoted));
+            pivotParent->getLeft()->setLeft(std::move(pivot));
+        }
+
+        else // pivot is to the right of its parent
+        {
+            Node *pivotParent = node->getParent();
+            std::unique_ptr<Node> pivot = std::move(pivotParent->getRightOwner());
+            std::unique_ptr<Node> promoted = std::move(pivot->getRightOwner());
+            pivot->setParent(promoted.get());
+            promoted->setParent(pivotParent);
+
+            if (promoted->getLeft())
+            {
+                promoted->getLeft()->setParent(pivot.get());
+                pivot->setRight(std::move(promoted->getLeftOwner()));
+            }
+
+            pivotParent->setRight(std::move(promoted));
+            pivotParent->getRight()->setLeft(std::move(pivot));
         }
     }
 }
@@ -264,107 +238,108 @@ void BST::leftRotation(Node *node, const Rotation &type)
 // LL or LR rotation
 void BST::rightRotation(Node *node, const Rotation &type)
 {
-    if (type == Rotation::LR)
+    if (type == Rotation::LR) // Prep for LL rotation
     {
-        // Suppose you inserted 30, 20, 25 (draw the tree)...
+        std::unique_ptr<Node> promoted = std::move(node->getLeft()->getRightOwner());
+        promoted->setParent(node);
 
-        // 1. Store 25 locally
-        std::unique_ptr<Node> twentyFive = std::move(node->getLeft()->getRightOwner());
-
-        // 2. Store 20 locally
-        std::unique_ptr<Node> twenty = std::move(node->getLeftOwner());
-
-        // 3. Set 25's parent to 30 via 20
-        twentyFive->setParent(twenty->getParent());
-
-        // 4. Move 25 into 30's left (local 25 is no longer available)
-        node->setLeft(std::move(twentyFive));
-
-        // 5. Set 20's parent to be 25 via 30 (use left child)
-        twenty->setParent(node->getLeft());
-
-        // 6. Move 20 into 25's left via 30
-        node->getLeft()->setLeft(std::move(twenty));
-
-        // The subtree is ready for right rotation
-    }
-
-    // Rotation around root
-    if (!node->getParent())
-    {
-        // 1. Save node locally into curr
-        std::unique_ptr<Node> curr = std::move(root);
-
-        // 2. Set curr parent to be the new root (it's left child)
-        curr->setParent(curr->getLeft());
-
-        // 3. Set root by getting curr's left child and set the child's parent to nullptr (becomes new tree root)
-        root = std::move(curr->getLeftOwner());
-        root->setParent(nullptr);
-
-        // 4. Set the new root's right child to be curr (the old root)
-        root->setRight(std::move(curr));
-    }
-
-    // Rotation deep in tree
-    else
-    {
-        // Determine if curr is to the right or left of its parent
-
-        if (node->getParent()->getLeft() == node)
+        if (promoted->getLeft())
         {
-            // 1. Save curr node locally
-            std::unique_ptr<Node> curr = std::move(node->getParent()->getLeftOwner());
-
-            // 2. Set curr's child parent to be curr's parent and set curr's parent to own curr's child
-            curr->getLeft()->setParent(curr->getParent());
-            curr->getParent()->setLeft(std::move(curr->getLeftOwner()));
-
-            // 3. Set curr as the right child of curr's left child
-            curr->getParent()->getLeft()->setRight(std::move(curr));
+            promoted->getLeft()->setParent(node->getLeft());
+            node->getLeft()->setRight(std::move(promoted->getLeftOwner()));
         }
 
-        if (node->getParent()->getRight() == node)
+        promoted->setLeft(std::move(node->getLeftOwner()));
+        promoted->getLeft()->setParent(promoted.get());
+        node->setLeft(std::move(promoted));
+    }
+
+    if (!node->getParent()) // rotation around root
+    {
+        std::unique_ptr<Node> pivot = std::move(root);
+        pivot->setParent(pivot->getLeft());
+        root = std::move(pivot->getLeftOwner());
+        root->setParent(nullptr);
+
+        if (root->getRight())
         {
-            // 1. Save curr node locally
-            std::unique_ptr<Node> curr = std::move(node->getParent()->getRightOwner());
+            root->getRight()->setParent(pivot.get());
+            pivot->setLeft(std::move(root->getRightOwner()));
+        }
 
-            // 2. Set curr's child parent to be curr's parent and set curr's parent to own curr's child
-            curr->getLeft()->setParent(curr->getParent());
-            curr->getParent()->setRight(std::move(curr->getLeftOwner()));
+        root->setRight(std::move(pivot));
+    }
 
-            // 3. Set curr as the right child of curr's left child
-            curr->getParent()->getRight()->setRight(std::move(curr));
+    else // rotation deep in tree
+    {
+        if (node->getParent()->getLeft() == node) // pivot is to the left of its parent
+        {
+            Node *pivotParent = node->getParent();
+            std::unique_ptr<Node> pivot = std::move(pivotParent->getLeftOwner());
+            std::unique_ptr<Node> promoted = std::move(pivot->getLeftOwner());
+            pivot->setParent(promoted.get());
+            promoted->setParent(pivotParent);
+
+            if (promoted->getRight())
+            {
+                promoted->getRight()->setParent(pivot.get());
+                pivot->setLeft(std::move(promoted->getRightOwner()));
+            }
+
+            pivotParent->setLeft(std::move(promoted));
+            pivotParent->getLeft()->setRight(std::move(pivot));
+        }
+
+        else // pivot is to the right of its parent
+        {
+            Node *pivotParent = node->getParent();
+            std::unique_ptr<Node> pivot = std::move(pivotParent->getRightOwner());
+            std::unique_ptr<Node> promoted = std::move(pivot->getLeftOwner());
+            pivot->setParent(promoted.get());
+            promoted->setParent(pivotParent);
+
+            if (promoted->getRight())
+            {
+                promoted->getRight()->setParent(pivot.get());
+                pivot->setLeft(std::move(promoted->getRightOwner()));
+            }
+
+            pivotParent->setRight(std::move(promoted));
+            pivotParent->getRight()->setRight(std::move(pivot));
         }
     }
 }
 
-Rotation BST::rotation(Node *node, int factor)
+Rotation BST::rotation(const Node *node, const int factor) const
 {
     // left heavy
     if (factor > 1)
     {
-        if (node->getLeft()->getLeft() == nullptr)
+        int childFactor = balanceFactor(node->getLeft());
+
+        if (childFactor >= 0)
         {
-            return Rotation::LR;
+            return Rotation::LL;
         }
 
-        return Rotation::LL;
+        return Rotation::LR;
     }
 
     // right heavy
     else
     {
-        if (node->getRight()->getRight() == nullptr)
+        int childFactor = balanceFactor(node->getRight());
+
+        if (childFactor <= 0)
         {
-            return Rotation::RL;
+            return Rotation::RR;
         }
 
-        return Rotation::RR;
+        return Rotation::RL;
     }
 }
 
-bool BST::remove(Job *job)
+bool BST::remove(const Job *job)
 {
     // 3 CASES: LEAF NODE, ONE CHILD, TWO CHILDREN (SUCCESSOR)
 
@@ -434,6 +409,7 @@ bool BST::remove(Job *job)
             {
                 successor->setLeft(std::move(root->getLeftOwner()));
                 root = std::move(root->getRightOwner());
+                root->setParent(nullptr);
             }
 
             // SUCCESSOR NO CHILDREN
@@ -443,6 +419,7 @@ bool BST::remove(Job *job)
                 successor->setRight(std::move(root->getRightOwner()));
                 successor->setLeft(std::move(root->getLeftOwner()));
                 root = std::move(successorParent->getLeftOwner());
+                root->setParent(nullptr);
             }
 
             // SUCCESSOR HAS RIGHT CHILD
@@ -454,7 +431,10 @@ bool BST::remove(Job *job)
                 successor->setRight(std::move(root->getRightOwner()));
                 successor->setLeft(std::move(root->getLeftOwner()));
                 root = std::move(successor);
+                root->setParent(nullptr);
             }
+
+            balanceTree(successor);
         }
     }
 
@@ -473,6 +453,8 @@ bool BST::remove(Job *job)
             {
                 parent->setRight(nullptr);
             }
+
+            balanceTree(parent);
         }
 
         // ONE CHILD CASE
@@ -488,6 +470,8 @@ bool BST::remove(Job *job)
             {
                 parent->setRight(std::move(curr->getLeftOwner()));
             }
+
+            balanceTree(parent);
         }
 
         else if (!curr->getLeft() && curr->getRight())
@@ -501,6 +485,8 @@ bool BST::remove(Job *job)
             {
                 parent->setRight(std::move(curr->getRightOwner()));
             }
+
+            balanceTree(parent);
         }
 
         // TWO CHILD CASE
@@ -514,6 +500,7 @@ bool BST::remove(Job *job)
             if (curr->getRight() == successor)
             {
                 successor->setLeft(std::move(curr->getLeftOwner()));
+                successor->setParent(parent);
 
                 if (parent->getRight() == curr)
                 {
@@ -532,6 +519,7 @@ bool BST::remove(Job *job)
             {
                 successor->setLeft(std::move(curr->getLeftOwner()));
                 successor->setRight(std::move(curr->getRightOwner()));
+                successor->setParent(parent);
 
                 if (parent->getRight() == curr)
                 {
@@ -553,6 +541,7 @@ bool BST::remove(Job *job)
 
                 successor->setLeft(std::move(curr->getLeftOwner()));
                 successor->setRight(std::move(curr->getRightOwner()));
+                successor->setParent(parent);
 
                 if (parent->getRight() == curr)
                 {
@@ -566,15 +555,17 @@ bool BST::remove(Job *job)
 
                 successorParent->setLeft(std::move(successorChild));
             }
+
+            balanceTree(successor);
         }
     }
 
     return true;
 }
 
-Job *BST::min()
+Job *BST::min() const
 {
-    Node *curr = getRoot();
+    const Node *curr = root.get();
 
     while (curr->getLeft())
     {
@@ -584,36 +575,14 @@ Job *BST::min()
     return curr->getJob();
 }
 
-Node *BST::find(Job *job)
-{
-    Node *curr = root.get();
-
-    while (curr && curr->getJob() != job)
-    {
-        Direction dir = compare(job, curr);
-
-        if (dir == Direction::RIGHT)
-        {
-            curr = curr->getRight();
-        }
-
-        else
-        {
-            curr = curr->getLeft();
-        }
-    }
-
-    return curr;
-}
-
-std::vector<std::pair<unsigned int, unsigned int>> BST::inOrder()
+std::vector<std::pair<unsigned int, unsigned int>> BST::inOrder() const
 {
     std::vector<std::pair<unsigned int, unsigned int>> vruntimes;
     DFS(vruntimes, root.get());
     return vruntimes;
 }
 
-void BST::DFS(std::vector<std::pair<unsigned int, unsigned int>> &vruntimes, Node *node)
+void BST::DFS(std::vector<std::pair<unsigned int, unsigned int>> &vruntimes, const Node *node) const
 {
     // LEFT -> ROOT -> RIGHT
 
@@ -627,12 +596,12 @@ void BST::DFS(std::vector<std::pair<unsigned int, unsigned int>> &vruntimes, Nod
     DFS(vruntimes, node->getRight());
 }
 
-unsigned int BST::getTotalWeight()
+unsigned int BST::getTotalWeight() const
 {
     return totalWeight;
 }
 
-std::pair<Node *, Node *> BST::findSuccessor(Node *target)
+std::pair<Node *, Node *> BST::findSuccessor(const Node *target)
 {
     Node *successorParent = target->getRight();
     Node *successor = successorParent;
@@ -646,12 +615,37 @@ std::pair<Node *, Node *> BST::findSuccessor(Node *target)
     return std::make_pair(successor, successorParent);
 }
 
-Node *BST::getRoot()
+const Node *BST::getRoot() const
 {
     return root.get();
 }
 
-std::size_t BST::treeSize()
+void BST::balanceTree(Node *node)
+{
+    while (node != nullptr)
+    {
+        int factor = balanceFactor(node);
+
+        if (factor < -1 || factor > 1)
+        {
+            Rotation type = rotation(node, factor);
+
+            if (type == Rotation::LL || type == Rotation::LR)
+            {
+                rightRotation(node, type);
+            }
+
+            if (type == Rotation::RR || type == Rotation::RL)
+            {
+                leftRotation(node, type);
+            }
+        }
+
+        node = node->getParent();
+    }
+}
+
+std::size_t BST::treeSize() const
 {
     return size;
 }

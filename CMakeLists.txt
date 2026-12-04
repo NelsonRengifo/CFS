@@ -25,7 +25,7 @@ add_executable(
     tests/BST/src/insertSuite.cpp
     tests/BST/src/removeSuite.cpp
     tests/BST/src/helper/jobGenerator.cpp
-    tests/BST/src/helper/validateTreeTraversal.cpp
+    tests/BST/src/helper/validateTree.cpp
     tests/BST/src/helper/run.cpp
     src/job.cpp
     src/BST.cpp

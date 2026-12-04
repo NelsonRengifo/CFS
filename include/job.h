@@ -26,16 +26,16 @@ private:
     int nice;
 
 public:
-    Job(char name, unsigned int jobLength, int niceness = 0);
+    explicit Job(char name, unsigned int jobLength, int niceness = 0);
     void setId(unsigned int id);
-    unsigned int getId();
+    unsigned int getId() const;
     void setStatus(Status status);
-    Status getStatus();
-    char getName();
+    Status getStatus() const;
+    char getName() const;
     unsigned int getJobLength();
     void updateVRuntime(unsigned int time);
-    unsigned int getvruntime();
-    int getNice();
-    unsigned int getRuntime();
+    unsigned int getvruntime() const;
+    int getNice() const;
+    unsigned int getRuntime() const;
     void updateRuntime(unsigned int time);
 };

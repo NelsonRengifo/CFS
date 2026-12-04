@@ -1,16 +1,13 @@
 #include "job.h"
 
-Job::Job(char name, unsigned int jobLength, int nice) : name(name), jobLength(jobLength), id(0), status(Status::READY), vruntime(0), runTime(0)
-{
-    this->nice = nice;
-}
+Job::Job(char name, unsigned int jobLength, int nice) : nice(nice), name(name), jobLength(jobLength), id(0), status(Status::READY), vruntime(0), runTime(0) {}
 
 void Job::setId(unsigned int id)
 {
     this->id = id;
 }
 
-unsigned int Job::getId()
+unsigned int Job::getId() const
 {
     return id;
 }
@@ -20,12 +17,12 @@ void Job::setStatus(Status status)
     this->status = status;
 }
 
-Status Job::getStatus()
+Status Job::getStatus() const
 {
     return status;
 }
 
-char Job::getName()
+char Job::getName() const
 {
     return name;
 }
@@ -40,17 +37,17 @@ void Job::updateVRuntime(unsigned int time)
     this->vruntime += time;
 }
 
-unsigned int Job::getvruntime()
+unsigned int Job::getvruntime() const
 {
     return vruntime;
 }
 
-int Job::getNice()
+int Job::getNice() const
 {
     return nice;
 }
 
-unsigned int Job::getRuntime()
+unsigned int Job::getRuntime() const
 {
     return runTime;
 }

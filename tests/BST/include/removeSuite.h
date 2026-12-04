@@ -1,7 +1,7 @@
 #pragma once
 
 #include "../include/jobGenerator.h"
-#include "../include/validateTreeTraversal.h"
+#include "../include/validateTree.h"
 #include "../include/shuffle.h"
 #include <iostream>
 #include <random>
@@ -28,3 +28,10 @@ bool testRemoveNodesWithIdenticalVRuntime();
 bool testDeleteRootThenDeleteSuccessor();
 bool testDeleteNodesInRandomOrder();
 bool testDeleteAllNodesInReverseInsertionOrder();
+bool testDeleteRootThenRotateAroundSuccessorLeftLeftWithRightChild();
+bool testDeleteNodeWithTwoChildrenImmediateRightSuccessorNoChildrenLeftLeft();
+bool testDeleteNodeWithTwoChildrenDeepLeftSuccessorWithRightChildLeftLeft();
+bool testDeleteNodeWithTwoChildrenDeepLeftSuccessorNoChildLeftLeft();
+bool testDeleteNodeWithLeftChildThenRotateAroundRootLeftLeft();
+bool testDeleteNodeWithRightChildThenRotateAroundRootLeftLeft();
+bool testDeleteLeafNodeLeftLeftRotation();

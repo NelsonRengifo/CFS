@@ -1,5 +1,4 @@
 #pragma once
-
 #include "BST.h"
 
 struct validationResult

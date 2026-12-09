@@ -1,37 +1,54 @@
 #pragma once
 
-#include "../include/jobGenerator.h"
-#include "../include/validateTree.h"
-#include "../include/shuffle.h"
-#include <iostream>
-#include <random>
+/*
+    Subtree Tests
+*/
 
-bool testRemoveEmptyTree();
-bool testRemoveRootNode();
-bool testRemoveRootNodeWithChildren();
-bool testRemoveRootNodeWithRightChild();
-bool testRemoveRootNodeWithLeftChild();
-bool testRemoveRootNodeWithSuccessorNoChild();
-bool testRemoveRootNodeWithSuccessorImmediateRight();
-bool testRemoveRootNodeWithSuccessorHasRightChild();
-bool testRemoveNodeWithNoChildrenRight();
-bool testRemoveNodeWithNoChildrenLeft();
-bool testRemoveNodeWithLeftChild();
-bool testRemoveNodeWithRightChild();
-bool testRemoveNodeWithTwoChildren();
-bool testRemoveDeepNodeNoChildren();
-bool testRemoveDeepNodeTwoChildren();
-bool testSequentialDeletionUntilEmpty();
-bool testRemoveNoneExistingNode();
-bool testRemoveSameNodeTwice();
-bool testRemoveNodesWithIdenticalVRuntime();
-bool testDeleteRootThenDeleteSuccessor();
-bool testDeleteNodesInRandomOrder();
-bool testDeleteAllNodesInReverseInsertionOrder();
-bool testDeleteRootThenRotateAroundSuccessorLeftLeftWithRightChild();
-bool testDeleteNodeWithTwoChildrenImmediateRightSuccessorNoChildrenLeftLeft();
-bool testDeleteNodeWithTwoChildrenDeepLeftSuccessorWithRightChildLeftLeft();
-bool testDeleteNodeWithTwoChildrenDeepLeftSuccessorNoChildLeftLeft();
-bool testDeleteNodeWithLeftChildThenRotateAroundRootLeftLeft();
-bool testDeleteNodeWithRightChildThenRotateAroundRootLeftLeft();
-bool testDeleteLeafNodeLeftLeftRotation();
+bool testDeleteNodeSuccessorDeepLeftHasChild();
+bool testDeleteNodeSuccessorDeepLeftNoChild();
+bool testDeleteNodeSuccessorImmediateRightTriggersRRAtRoot();
+bool testDeleteNodeSuccessorImmediateRightTriggersLLAtRoot();
+bool testDeleteNodeSuccessorImmediateRight();
+bool testDeleteNodeWithOneChildTriggersRLRotation();
+bool testDeleteNodeWithOneChildTriggersLRRotation();
+bool testDeleteNodeWithOneChildTriggersRRRotation();
+bool testDeleteNodeWithOneChildTriggersLLRotation();
+bool testDeleteNodeWithOneChildTriggersRLRotationAtRoot();
+bool testDeleteNodeWithOneChildTriggersLRRotationAtRoot();
+bool testDeleteNodeRightOfParentWithOneChildTriggersLLRotationAtRoot();
+bool testDeleteNodeLeftOfParentWithOneChildTriggersLLRotationAtRoot();
+bool testDeleteNodeLeftOfParentWithOneChild();
+bool testDeleteNodeRightOfParentWithOneChild();
+bool testDeleteLeafNode();
+bool testDeleteLeafTriggersRRRotationAtRoot();
+bool testDeleteLeafTriggersLLRotationAtRoot();
+bool testDeleteLeafNodeTriggersLLRotationOnParent();
+bool testDeleteLeafNodeTriggersLRRotationOnParent();
+bool testDeleteLeafNodeTriggersRRRotationOnParent();
+bool testDeleteLeafNodeTriggersRLRotationOnParent();
+
+/*
+    Root Tests
+*/
+
+bool testDeleteRootSuccessorParentBecomesUnbalanced();
+bool testDeleteRootImmediateRightSuccessorBecomesUnbalanced();
+bool testDeleteRootDeepSuccessorWithRightChild();
+bool testDeleteRootDeepSuccessorWithNoChild();
+bool testDeleteRootImmediateRightSuccessorWithSubtree();
+bool testDeleteEmptyTree();
+bool testDeleteRootWithNoChildren();
+bool testDeleteRootWithRightChild();
+bool testDeleteRootWithLeftChild();
+bool testDeleteRootWithTwoChildrenOnly();
+
+/*
+    Stress Tests
+*/
+
+bool testDeleteLargeNumberOfNodesRandomly();
+bool testDeleteHalfTheNodesInsertedWithIdenticalVruntimes();
+bool testDeleteNodesWithIdenticalVruntimes();
+bool testDeleteHalfTheNodesInserted();
+bool testDeleteAllNodesReverseOrderOfInsertion();
+bool testDeleteAllNodesSameOrderOfInsertion();

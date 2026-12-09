@@ -10,14 +10,13 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 
 add_executable(
     scheduler               # Executable name
-    src/scheduler.cpp       # Entry point
+    src/main.cpp            # Entry point
     src/job.cpp
     src/BST.cpp
     src/CFS.cpp
 )
 
 # This is the program that runs the test suite.
-# Provide the source code needed to run BST.cpp ONLY
 
 add_executable(
     tests                    # Executable name

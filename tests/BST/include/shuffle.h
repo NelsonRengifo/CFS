@@ -22,7 +22,7 @@ void shuffleContainer(T &container, size_t lower, size_t upper)
 {
     std::mt19937_64 engine(1);
     size_t n = container.size();
-    std::uniform_int_distribution<size_t> dist(lower, upper); // how to update the upper bound per loop
+    std::uniform_int_distribution<size_t> dist(lower, upper);
 
     // i represents the index of the last element to swap with.
     // j represents the random index between (lower, upper) inclusive.

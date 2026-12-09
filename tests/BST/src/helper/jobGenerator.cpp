@@ -1,4 +1,6 @@
 #include "../../include/jobGenerator.h"
+#include <algorithm>
+#include <random>
 
 std::vector<Job> generate(size_t numberOfJobs, bool randomVruntimes)
 {

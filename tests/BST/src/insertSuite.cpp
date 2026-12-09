@@ -1,4 +1,7 @@
 #include "../include/insertSuite.h"
+#include "../include/jobGenerator.h"
+#include "../include/validateTree.h"
+#include <iostream>
 
 /*
     Rotation Tests

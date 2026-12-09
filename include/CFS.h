@@ -1,10 +1,7 @@
 #pragma once
-#include <queue>
-#include <memory>
-#include <array>
-#include <cmath>
 #include "job.h"
 #include "BST.h"
+#include <queue>
 
 /*
     Be careful when deleting job objects. Tree and Node would end up with dangling pointers.

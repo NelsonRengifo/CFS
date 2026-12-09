@@ -1,5 +1,7 @@
 #include "CFS.h"
 #include <iostream>
+#include <memory>
+#include <cmath>
 
 CFS::CFS() : schedLatency(48), minGranularity(6), jobId(1), clock(0), tree(BST()) {}
 

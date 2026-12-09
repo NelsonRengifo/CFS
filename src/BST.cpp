@@ -390,11 +390,15 @@ bool BST::remove(const Job *job)
         else if (curr->getLeft() && !curr->getRight())
         {
             root = (std::move(curr->getLeftOwner()));
+            root->setParent(nullptr);
+            balanceTree(root.get());
         }
 
         else if (curr->getRight() && !curr->getLeft())
         {
             root = (std::move(curr->getRightOwner()));
+            root->setParent(nullptr);
+            balanceTree(root.get());
         }
 
         // TWO CHILD CASE
@@ -408,6 +412,7 @@ bool BST::remove(const Job *job)
             if (curr->getRight() == successor)
             {
                 successor->setLeft(std::move(root->getLeftOwner()));
+                successor->getLeft()->setParent(successor);
                 root = std::move(root->getRightOwner());
                 root->setParent(nullptr);
             }
@@ -418,6 +423,8 @@ bool BST::remove(const Job *job)
             {
                 successor->setRight(std::move(root->getRightOwner()));
                 successor->setLeft(std::move(root->getLeftOwner()));
+                successor->getLeft()->setParent(successor);
+                successor->getRight()->setParent(successor);
                 root = std::move(successorParent->getLeftOwner());
                 root->setParent(nullptr);
             }
@@ -428,13 +435,16 @@ bool BST::remove(const Job *job)
             {
                 std::unique_ptr<Node> successor = std::move(successorParent->getLeftOwner());
                 successorParent->setLeft(std::move(successor->getRightOwner()));
+                successorParent->getLeft()->setParent(successorParent);
                 successor->setRight(std::move(root->getRightOwner()));
                 successor->setLeft(std::move(root->getLeftOwner()));
+                successor->getLeft()->setParent(successor.get());
+                successor->getRight()->setParent(successor.get());
                 root = std::move(successor);
                 root->setParent(nullptr);
             }
 
-            balanceTree(successor);
+            balanceTree(successorParent);
         }
     }
 
@@ -461,6 +471,8 @@ bool BST::remove(const Job *job)
 
         else if (curr->getLeft() && !curr->getRight())
         {
+            curr->getLeft()->setParent(parent);
+
             if (parent->getLeft() == curr)
             {
                 parent->setLeft(std::move(curr->getLeftOwner()));
@@ -476,6 +488,8 @@ bool BST::remove(const Job *job)
 
         else if (!curr->getLeft() && curr->getRight())
         {
+            curr->getRight()->setParent(parent);
+
             if (parent->getLeft() == curr)
             {
                 parent->setLeft(std::move(curr->getRightOwner()));
@@ -499,17 +513,21 @@ bool BST::remove(const Job *job)
 
             if (curr->getRight() == successor)
             {
+                curr->getLeft()->setParent(successor);
+
+                std::unique_ptr<Node> successor = std::move(curr->getRightOwner());
+
                 successor->setLeft(std::move(curr->getLeftOwner()));
                 successor->setParent(parent);
 
                 if (parent->getRight() == curr)
                 {
-                    parent->setRight(std::move(curr->getRightOwner()));
+                    parent->setRight(std::move(successor));
                 }
 
                 else
                 {
-                    parent->setLeft(std::move(curr->getRightOwner()));
+                    parent->setLeft(std::move(successor));
                 }
             }
 
@@ -517,18 +535,23 @@ bool BST::remove(const Job *job)
 
             else if (!successor->getLeft() && !successor->getRight())
             {
+                curr->getLeft()->setParent(successor);
+                curr->getRight()->setParent(successor);
+
+                std::unique_ptr<Node> successor = std::move(successorParent->getLeftOwner());
+
                 successor->setLeft(std::move(curr->getLeftOwner()));
                 successor->setRight(std::move(curr->getRightOwner()));
                 successor->setParent(parent);
 
                 if (parent->getRight() == curr)
                 {
-                    parent->setRight(std::move(successorParent->getLeftOwner()));
+                    parent->setRight(std::move(successor));
                 }
 
                 else
                 {
-                    parent->setLeft(std::move(successorParent->getLeftOwner()));
+                    parent->setLeft(std::move(successor));
                 }
             }
 
@@ -536,6 +559,9 @@ bool BST::remove(const Job *job)
 
             else
             {
+                curr->getLeft()->setParent(successor);
+                curr->getRight()->setParent(successor);
+
                 std::unique_ptr<Node> successorChild = std::move(successor->getRightOwner());
                 std::unique_ptr<Node> successor = std::move(successorParent->getLeftOwner());
 
@@ -553,10 +579,11 @@ bool BST::remove(const Job *job)
                     parent->setLeft(std::move(successor));
                 }
 
+                successorChild->setParent(successorParent);
                 successorParent->setLeft(std::move(successorChild));
             }
 
-            balanceTree(successor);
+            balanceTree(successorParent);
         }
     }
 

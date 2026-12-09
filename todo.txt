@@ -1,13 +1,26 @@
 TODO:
-    - Rotations
-    - Rotations Test Suite
-    - Red-Black Tree
-    - Red-Black Tree Test Suite
+
+| 1 | Process model and lifecycle: Process states, state machines, ownership, invariants 
+
+| 2 | Simulation engine and event system: Simulated time, event-driven architecture, priority queues
+
+| 3 | CPU execution and scheduling integration: CPU bursts, dispatching, scheduling decisions 
+
+| 4 | CFS accounting and preemption: Virtual runtime, weights, time slices, scheduling granularity
+
+| 5 | I/O and blocking: Blocking, wakeups, I/O devices, asynchronous events
+
+| 6 | Workload generation and statistics: Workload modeling, performance metrics, experimentation
+
+| 7 | Testing and validation: Deterministic testing, invariants, stress testing, reproducibility
+
+| 8 | Multiprocessor simulation: Multiple CPUs, load balancing, task migration
+
+| 9 | Networking and concurrency (extension): TCP, threads, synchronization, producer-consumer patterns
 
 Optimization features:
     - Add a pointer to BST that tracks the next runnable job for O(1) look up time
-    - Refactor the places where you call BalanceTree() to avoid pasting it around
 
 CURRENT:
-    - Stress testing
+    - | 1 |
     

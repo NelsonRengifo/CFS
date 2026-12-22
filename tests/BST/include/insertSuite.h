@@ -1,5 +1,22 @@
 #pragma once
 
+#include "Process.h"
+
+/*
+    Contains Tests
+*/
+
+bool testNonExistingNodeIsNotFound();
+bool testExistingNodeIsFound();
+
+/*
+    Min Tests
+*/
+
+bool testMultipleInsertionsWithIdenticalVruntimesMaintainsMin();
+bool testMultipleInsertionsInAscendingOrderMaintainMin();
+bool testMultipleInsertionsInDescendingOrderUpdatesMin();
+
 /*
     Rotation Tests
 */

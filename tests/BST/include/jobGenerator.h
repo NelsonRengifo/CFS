@@ -1,6 +1,7 @@
 #pragma once
 
-#include "job.h"
+#include "Process.h"
+
 #include <vector>
 
-std::vector<Job> generate(size_t numberOfJobs, bool randomVruntimes = true);
+std::vector<Process> generate(size_t numberOfJobs, bool randomVruntimes = true);

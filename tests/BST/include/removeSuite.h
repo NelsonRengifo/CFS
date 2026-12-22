@@ -1,5 +1,15 @@
 #pragma once
 
+#include "Process.h"
+
+/*
+    Min Tests
+*/
+
+bool testDeleteMinDeepInTreeWithChild();
+bool testDeleteMinDeepInTree();
+bool testDeleteMinWhenMinIsRoot();
+
 /*
     Subtree Tests
 */

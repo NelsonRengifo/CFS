@@ -1,31 +1,36 @@
 #include "../../include/jobGenerator.h"
+#include "../../include/shuffle.h"
+
 #include <algorithm>
 #include <random>
 
-std::vector<Job> generate(size_t numberOfJobs, bool randomVruntimes)
+std::vector<Process> generate(size_t numberOfJobs, bool randomVruntimes)
 {
-    std::vector<Job> jobs;
-    unsigned int jobId = 1;
+    std::vector<Process> jobs;
+
+    jobs.reserve(numberOfJobs);
+
     std::mt19937_64 engine(1);
+    std::uniform_int_distribution<int> randomNumber(0, static_cast<int>(numberOfJobs));
 
-    std::uniform_int_distribution<size_t> randomNumber(0, numberOfJobs - 1);
-
-    unsigned int vruntime = 0;
+    int PID = 1;
+    int vruntime = 0;
 
     for (size_t i = 0; i < numberOfJobs; ++i)
     {
-        Job job('X', 100);
+        Process p{PID, 100};
 
         if (randomVruntimes)
         {
             vruntime = randomNumber(engine);
         }
 
-        job.updateVRuntime(vruntime);
-        job.setId(jobId++);
-        jobs.push_back(job);
+        p.setvruntime(vruntime);
+        jobs.push_back(p);
+        ++PID;
     }
 
     std::shuffle(jobs.begin(), jobs.end(), engine);
+
     return jobs;
 }

@@ -18,20 +18,20 @@
 #include <random>
 
 template <typename T>
-void shuffleContainer(T &container, size_t lower, size_t upper)
+void shuffleContainer(T &container, int lower, int upper)
 {
     std::mt19937_64 engine(1);
     size_t n = container.size();
-    std::uniform_int_distribution<size_t> dist(lower, upper);
+    std::uniform_int_distribution<int> dist(lower, upper);
 
     // i represents the index of the last element to swap with.
     // j represents the random index between (lower, upper) inclusive.
 
-    for (size_t i = n - 1; i > lower; --i)
+    for (int i = n - 1; i > lower; --i)
     {
-        size_t j = dist(engine);
+        int j = dist(engine);
         std::swap(container[j], container[i]);
-        std::uniform_int_distribution<size_t>::param_type newParam(lower, --upper);
+        std::uniform_int_distribution<int>::param_type newParam(lower, --upper);
         dist.param(newParam);
     }
 }

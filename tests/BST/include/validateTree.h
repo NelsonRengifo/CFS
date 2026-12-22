@@ -12,7 +12,7 @@ class ValidateTree
 {
 private:
     static int checkBalanceAndParentPointers(const Node *root, const Node *expectedParent, validationResult &result);
-    static void checkInOrderAscending(const std::vector<std::pair<unsigned int, unsigned int>> &nodes, validationResult &result);
+    static void checkInOrderAscending(const std::vector<std::pair<int, int>> &nodes, validationResult &result);
 
 public:
     static validationResult isValid(const BST &tree);

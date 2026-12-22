@@ -1,30 +1,66 @@
 #pragma once
-#include "job.h"
-#include "BST.h"
-#include <queue>
 
-/*
-    Be careful when deleting job objects. Tree and Node would end up with dangling pointers.
-*/
+#include "Process.h"
+#include "BST.h"
+
+#include <array>
 
 class CFS
 {
 private:
-    std::queue<std::unique_ptr<Job>> queue;
-    BST tree;
-    const unsigned int defaultWeight = 1024;
-    const float factor = 1.25;
-    unsigned int jobId;
-    unsigned int schedLatency;
-    unsigned int minGranularity;
-    unsigned int clock;
-    unsigned int timeSlice;
-    unsigned int getWeight(int nice);
-    unsigned int getTimeSlice(Job *job);
-    unsigned int getVRuntime(Job *job);
-    Job *getNextJob();
+    BST AVL{};
+    inline static constexpr std::array<int, 40> niceToWeight{
+        88761,
+        71755,
+        56483,
+        46273,
+        36291,
+        29154,
+        23254,
+        18705,
+        14949,
+        11916,
+        9548,
+        7620,
+        6100,
+        4904,
+        3906,
+        3121,
+        2501,
+        1991,
+        1586,
+        1277,
+        1024,
+        820,
+        655,
+        526,
+        423,
+        335,
+        272,
+        215,
+        172,
+        137,
+        110,
+        87,
+        70,
+        56,
+        45,
+        36,
+        29,
+        23,
+        18,
+        15,
+    };
+
+    int schedLatency;
+    double minGranularity;
+
+    int timeSlice(const Process *pptr) const;
 
 public:
     CFS();
-    void addJob(std::unique_ptr<Job> job);
+
+    bool insert(Process *pptr, const int runtime);
+    bool remove(const Process *pptr);
+    Process *next() const;
 };

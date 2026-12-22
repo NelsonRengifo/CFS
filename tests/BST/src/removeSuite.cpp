@@ -4,6 +4,134 @@
 #include "../include/shuffle.h"
 
 /*
+    Min Tests
+*/
+
+bool testDeleteMinDeepInTreeWithChild()
+{
+    /*
+        ARRANGE
+    */
+
+    int PID = 1;
+
+    BST tree{};
+
+    // 50, 40, 60, 45
+
+    Process A{PID++, 100};
+    A.setvruntime(50);
+
+    Process B{PID++, 100};
+    B.setvruntime(40);
+
+    Process C{PID++, 100};
+    C.setvruntime(60);
+
+    Process D{PID++, 100};
+    D.setvruntime(45);
+
+    /*
+        ACT
+    */
+
+    tree.insert(&A);
+    tree.insert(&B);
+    tree.insert(&C);
+    tree.insert(&D);
+
+    tree.remove(&B);
+
+    /*
+        ASSERT
+    */
+
+    return tree.getMin() == &D;
+}
+
+bool testDeleteMinDeepInTree()
+{
+    /*
+        ARRANGE
+    */
+
+    int PID = 1;
+
+    BST tree{};
+
+    // 50, 40, 60, 30
+
+    Process A{PID++, 100};
+    A.setvruntime(50);
+
+    Process B{PID++, 100};
+    B.setvruntime(40);
+
+    Process C{PID++, 100};
+    C.setvruntime(60);
+
+    Process D{PID++, 100};
+    D.setvruntime(30);
+
+    /*
+        ACT
+    */
+
+    tree.insert(&A);
+    tree.insert(&B);
+    tree.insert(&C);
+    tree.insert(&D);
+
+    tree.remove(&D);
+
+    /*
+        ASSERT
+    */
+
+    return tree.getMin() == &B;
+}
+
+bool testDeleteMinWhenMinIsRoot()
+{
+    /*
+        ARRANGE
+    */
+
+    int PID = 1;
+
+    BST tree{};
+
+    /*
+        ACT + ASSERT
+    */
+
+    Process A{PID++, 100};
+    A.setvruntime(50);
+
+    Process B{PID++, 100};
+    B.setvruntime(60);
+
+    tree.insert(&A);
+    tree.insert(&B);
+
+    tree.remove(&A);
+
+    if (tree.getMin() != &B)
+    {
+        return false;
+    }
+
+    tree.remove(&B);
+
+    if (tree.getMin() != nullptr)
+    {
+        return false;
+    }
+
+    return true;
+}
+
+/*
     Subtree Tests
 */
 
@@ -13,78 +141,66 @@ bool testDeleteNodeSuccessorDeepLeftHasChild()
         ARRANGE
     */
 
-    unsigned int jobId = 1;
-    unsigned int expectedSize = 11;
-    unsigned int expectedWeight = expectedSize * 1024;
+    int PID = 1;
+    size_t expectedSize = 11;
+    int expectedWeight = expectedSize * 1024;
 
-    BST tree;
+    BST tree{};
 
     // 50, 40, 60, 30, 45, 35, 55, 70, 35, 52, 65, 80, 68
 
-    Job A('A', 100);
-    A.setId(jobId++);
-    A.updateVRuntime(50);
+    Process A{PID++, 100};
+    A.setvruntime(50);
 
-    Job B('B', 100);
-    B.setId(jobId++);
-    B.updateVRuntime(40);
+    Process B{PID++, 100};
+    B.setvruntime(40);
 
-    Job C('C', 100);
-    C.setId(jobId++);
-    C.updateVRuntime(60);
+    Process C{PID++, 100};
+    C.setvruntime(60);
 
-    Job D('D', 100);
-    D.setId(jobId++);
-    D.updateVRuntime(30);
+    Process D{PID++, 100};
+    D.setvruntime(30);
 
-    Job E('E', 100);
-    E.setId(jobId++);
-    E.updateVRuntime(45);
+    Process E{PID++, 100};
+    E.setvruntime(45);
 
-    Job F('F', 100);
-    F.setId(jobId++);
-    F.updateVRuntime(55);
+    Process F{PID++, 100};
+    F.setvruntime(55);
 
-    Job G('G', 100);
-    G.setId(jobId++);
-    G.updateVRuntime(70);
+    Process G{PID++, 100};
+    G.setvruntime(70);
 
-    Job H('H', 100);
-    H.setId(jobId++);
-    H.updateVRuntime(35);
+    Process H{PID++, 100};
+    H.setvruntime(35);
 
-    Job I('I', 100);
-    I.setId(jobId++);
-    I.updateVRuntime(52);
+    Process I{PID++, 100};
+    I.setvruntime(52);
 
-    Job J('J', 100);
-    J.setId(jobId++);
-    J.updateVRuntime(65);
+    Process J{PID++, 100};
+    J.setvruntime(65);
 
-    Job K('K', 100);
-    K.setId(jobId++);
-    K.updateVRuntime(80);
+    Process K{PID++, 100};
+    K.setvruntime(80);
 
-    Job L('L', 100);
-    L.setId(jobId++);
-    L.updateVRuntime(68);
+    Process L{PID++, 100};
+    L.setvruntime(68);
 
     /*
         ACT
     */
 
-    tree.insert(&A, 1024);
-    tree.insert(&B, 1024);
-    tree.insert(&C, 1024);
-    tree.insert(&D, 1024);
-    tree.insert(&E, 1024);
-    tree.insert(&F, 1024);
-    tree.insert(&G, 1024);
-    tree.insert(&H, 1024);
-    tree.insert(&I, 1024);
-    tree.insert(&J, 1024);
-    tree.insert(&K, 1024);
-    tree.insert(&L, 1024);
+    tree.insert(&A);
+    tree.insert(&B);
+    tree.insert(&C);
+    tree.insert(&D);
+    tree.insert(&E);
+    tree.insert(&F);
+    tree.insert(&G);
+    tree.insert(&H);
+    tree.insert(&I);
+    tree.insert(&J);
+    tree.insert(&K);
+    tree.insert(&L);
 
     tree.remove(&C);
 
@@ -94,57 +210,57 @@ bool testDeleteNodeSuccessorDeepLeftHasChild()
         ASSERT
     */
 
-    if (root->getJob() != &A)
+    if (root->getProcess() != &A)
     {
         return false;
     }
 
-    if (root->getLeft()->getJob() != &B)
+    if (root->getLeft()->getProcess() != &B)
     {
         return false;
     }
 
-    if (root->getRight()->getJob() != &J)
+    if (root->getRight()->getProcess() != &J)
     {
         return false;
     }
 
-    if (root->getLeft()->getLeft()->getJob() != &D)
+    if (root->getLeft()->getLeft()->getProcess() != &D)
     {
         return false;
     }
 
-    if (root->getLeft()->getRight()->getJob() != &E)
+    if (root->getLeft()->getRight()->getProcess() != &E)
     {
         return false;
     }
 
-    if (root->getRight()->getLeft()->getJob() != &F)
+    if (root->getRight()->getLeft()->getProcess() != &F)
     {
         return false;
     }
 
-    if (root->getRight()->getLeft()->getLeft()->getJob() != &I)
+    if (root->getRight()->getLeft()->getLeft()->getProcess() != &I)
     {
         return false;
     }
 
-    if (root->getRight()->getRight()->getJob() != &G)
+    if (root->getRight()->getRight()->getProcess() != &G)
     {
         return false;
     }
 
-    if (root->getRight()->getRight()->getLeft()->getJob() != &L)
+    if (root->getRight()->getRight()->getLeft()->getProcess() != &L)
     {
         return false;
     }
 
-    if (root->getRight()->getRight()->getRight()->getJob() != &K)
+    if (root->getRight()->getRight()->getRight()->getProcess() != &K)
     {
         return false;
     }
 
-    if (tree.treeSize() != expectedSize)
+    if (tree.getSize() != expectedSize)
     {
         return false;
     }
@@ -180,78 +296,66 @@ bool testDeleteNodeSuccessorDeepLeftNoChild()
         ARRANGE
     */
 
-    unsigned int jobId = 1;
-    unsigned int expectedSize = 11;
-    unsigned int expectedWeight = expectedSize * 1024;
+    int PID = 1;
+    size_t expectedSize = 11;
+    int expectedWeight = expectedSize * 1024;
 
-    BST tree;
+    BST tree{};
 
     // 50, 40, 70, 30, 45, 60, 80, 20, 43, 46, 90, 47
 
-    Job A('A', 100);
-    A.setId(jobId++);
-    A.updateVRuntime(50);
+    Process A{PID++, 100};
+    A.setvruntime(50);
 
-    Job B('B', 100);
-    B.setId(jobId++);
-    B.updateVRuntime(40);
+    Process B{PID++, 100};
+    B.setvruntime(40);
 
-    Job C('C', 100);
-    C.setId(jobId++);
-    C.updateVRuntime(70);
+    Process C{PID++, 100};
+    C.setvruntime(70);
 
-    Job D('D', 100);
-    D.setId(jobId++);
-    D.updateVRuntime(30);
+    Process D{PID++, 100};
+    D.setvruntime(30);
 
-    Job E('E', 100);
-    E.setId(jobId++);
-    E.updateVRuntime(45);
+    Process E{PID++, 100};
+    E.setvruntime(45);
 
-    Job F('F', 100);
-    F.setId(jobId++);
-    F.updateVRuntime(60);
+    Process F{PID++, 100};
+    F.setvruntime(60);
 
-    Job G('G', 100);
-    G.setId(jobId++);
-    G.updateVRuntime(80);
+    Process G{PID++, 100};
+    G.setvruntime(80);
 
-    Job H('H', 100);
-    H.setId(jobId++);
-    H.updateVRuntime(20);
+    Process H{PID++, 100};
+    H.setvruntime(20);
 
-    Job I('I', 100);
-    I.setId(jobId++);
-    I.updateVRuntime(43);
+    Process I{PID++, 100};
+    I.setvruntime(43);
 
-    Job J('J', 100);
-    J.setId(jobId++);
-    J.updateVRuntime(46);
+    Process J{PID++, 100};
+    J.setvruntime(46);
 
-    Job K('K', 100);
-    K.setId(jobId++);
-    K.updateVRuntime(90);
+    Process K{PID++, 100};
+    K.setvruntime(90);
 
-    Job L('L', 100);
-    L.setId(jobId++);
-    L.updateVRuntime(47);
+    Process L{PID++, 100};
+    L.setvruntime(47);
 
     /*
         ACT
     */
 
-    tree.insert(&A, 1024);
-    tree.insert(&B, 1024);
-    tree.insert(&C, 1024);
-    tree.insert(&D, 1024);
-    tree.insert(&E, 1024);
-    tree.insert(&F, 1024);
-    tree.insert(&G, 1024);
-    tree.insert(&H, 1024);
-    tree.insert(&I, 1024);
-    tree.insert(&J, 1024);
-    tree.insert(&K, 1024);
-    tree.insert(&L, 1024);
+    tree.insert(&A);
+    tree.insert(&B);
+    tree.insert(&C);
+    tree.insert(&D);
+    tree.insert(&E);
+    tree.insert(&F);
+    tree.insert(&G);
+    tree.insert(&H);
+    tree.insert(&I);
+    tree.insert(&J);
+    tree.insert(&K);
+    tree.insert(&L);
 
     tree.remove(&B);
 
@@ -261,62 +365,62 @@ bool testDeleteNodeSuccessorDeepLeftNoChild()
         ASSERT
     */
 
-    if (root->getJob() != &A)
+    if (root->getProcess() != &A)
     {
         return false;
     }
 
-    if (root->getLeft()->getJob() != &I)
+    if (root->getLeft()->getProcess() != &I)
     {
         return false;
     }
 
-    if (root->getRight()->getJob() != &C)
+    if (root->getRight()->getProcess() != &C)
     {
         return false;
     }
 
-    if (root->getLeft()->getLeft()->getJob() != &D)
+    if (root->getLeft()->getLeft()->getProcess() != &D)
     {
         return false;
     }
 
-    if (root->getLeft()->getRight()->getJob() != &J) // BUG HERE
+    if (root->getLeft()->getRight()->getProcess() != &J)
     {
         return false;
     }
 
-    if (root->getLeft()->getLeft()->getLeft()->getJob() != &H)
+    if (root->getLeft()->getLeft()->getLeft()->getProcess() != &H)
     {
         return false;
     }
 
-    if (root->getLeft()->getRight()->getLeft()->getJob() != &E)
+    if (root->getLeft()->getRight()->getLeft()->getProcess() != &E)
     {
         return false;
     }
 
-    if (root->getLeft()->getRight()->getRight()->getJob() != &L)
+    if (root->getLeft()->getRight()->getRight()->getProcess() != &L)
     {
         return false;
     }
 
-    if (root->getRight()->getLeft()->getJob() != &F)
+    if (root->getRight()->getLeft()->getProcess() != &F)
     {
         return false;
     }
 
-    if (root->getRight()->getRight()->getJob() != &G)
+    if (root->getRight()->getRight()->getProcess() != &G)
     {
         return false;
     }
 
-    if (root->getRight()->getRight()->getRight()->getJob() != &K)
+    if (root->getRight()->getRight()->getRight()->getProcess() != &K)
     {
         return false;
     }
 
-    if (tree.treeSize() != expectedSize)
+    if (tree.getSize() != expectedSize)
     {
         return false;
     }
@@ -352,73 +456,62 @@ bool testDeleteNodeSuccessorImmediateRightTriggersRRAtRoot()
         ARRANGE
     */
 
-    unsigned int jobId = 1;
-    unsigned int expectedSize = 10;
-    unsigned int expectedWeight = expectedSize * 1024;
+    int PID = 1;
+    size_t expectedSize = 10;
+    int expectedWeight = expectedSize * 1024;
 
-    BST tree;
+    BST tree{};
 
     // 50, 30, 60, 20, 40, 55, 52, 70, 65, 80, 90
 
-    Job A('A', 100);
-    A.setId(jobId++);
-    A.updateVRuntime(50);
+    Process A{PID++, 100};
+    A.setvruntime(50);
 
-    Job B('B', 100);
-    B.setId(jobId++);
-    B.updateVRuntime(30);
+    Process B{PID++, 100};
+    B.setvruntime(30);
 
-    Job C('C', 100);
-    C.setId(jobId++);
-    C.updateVRuntime(60);
+    Process C{PID++, 100};
+    C.setvruntime(60);
 
-    Job D('D', 100);
-    D.setId(jobId++);
-    D.updateVRuntime(20);
+    Process D{PID++, 100};
+    D.setvruntime(20);
 
-    Job E('E', 100);
-    E.setId(jobId++);
-    E.updateVRuntime(40);
+    Process E{PID++, 100};
+    E.setvruntime(40);
 
-    Job F('F', 100);
-    F.setId(jobId++);
-    F.updateVRuntime(55);
+    Process F{PID++, 100};
+    F.setvruntime(55);
 
-    Job G('G', 100);
-    G.setId(jobId++);
-    G.updateVRuntime(70);
+    Process G{PID++, 100};
+    G.setvruntime(70);
 
-    Job H('H', 100);
-    H.setId(jobId++);
-    H.updateVRuntime(52);
+    Process H{PID++, 100};
+    H.setvruntime(52);
 
-    Job I('I', 100);
-    I.setId(jobId++);
-    I.updateVRuntime(65);
+    Process I{PID++, 100};
+    I.setvruntime(65);
 
-    Job J('J', 100);
-    J.setId(jobId++);
-    J.updateVRuntime(80);
+    Process J{PID++, 100};
+    J.setvruntime(80);
 
-    Job K('K', 100);
-    K.setId(jobId++);
-    K.updateVRuntime(90);
+    Process K{PID++, 100};
+    K.setvruntime(90);
 
     /*
         ACT
     */
 
-    tree.insert(&A, 1024);
-    tree.insert(&B, 1024);
-    tree.insert(&C, 1024);
-    tree.insert(&D, 1024);
-    tree.insert(&E, 1024);
-    tree.insert(&F, 1024);
-    tree.insert(&G, 1024);
-    tree.insert(&H, 1024);
-    tree.insert(&I, 1024);
-    tree.insert(&J, 1024);
-    tree.insert(&K, 1024);
+    tree.insert(&A);
+    tree.insert(&B);
+    tree.insert(&C);
+    tree.insert(&D);
+    tree.insert(&E);
+    tree.insert(&F);
+    tree.insert(&G);
+    tree.insert(&H);
+    tree.insert(&I);
+    tree.insert(&J);
+    tree.insert(&K);
 
     tree.remove(&B);
 
@@ -428,57 +521,57 @@ bool testDeleteNodeSuccessorImmediateRightTriggersRRAtRoot()
         ASSERT
     */
 
-    if (root->getJob() != &C)
+    if (root->getProcess() != &C)
     {
         return false;
     }
 
-    if (root->getLeft()->getJob() != &A)
+    if (root->getLeft()->getProcess() != &A)
     {
         return false;
     }
 
-    if (root->getRight()->getJob() != &G)
+    if (root->getRight()->getProcess() != &G)
     {
         return false;
     }
 
-    if (root->getLeft()->getLeft()->getJob() != &E)
+    if (root->getLeft()->getLeft()->getProcess() != &E)
     {
         return false;
     }
 
-    if (root->getLeft()->getRight()->getLeft()->getJob() != &H)
+    if (root->getLeft()->getRight()->getLeft()->getProcess() != &H)
     {
         return false;
     }
 
-    if (root->getRight()->getLeft()->getJob() != &I)
+    if (root->getRight()->getLeft()->getProcess() != &I)
     {
         return false;
     }
 
-    if (root->getLeft()->getRight()->getJob() != &F)
+    if (root->getLeft()->getRight()->getProcess() != &F)
     {
         return false;
     }
 
-    if (root->getLeft()->getLeft()->getLeft()->getJob() != &D)
+    if (root->getLeft()->getLeft()->getLeft()->getProcess() != &D)
     {
         return false;
     }
 
-    if (root->getRight()->getRight()->getRight()->getJob() != &K)
+    if (root->getRight()->getRight()->getRight()->getProcess() != &K)
     {
         return false;
     }
 
-    if (root->getRight()->getRight()->getJob() != &J)
+    if (root->getRight()->getRight()->getProcess() != &J)
     {
         return false;
     }
 
-    if (tree.treeSize() != expectedSize)
+    if (tree.getSize() != expectedSize)
     {
         return false;
     }
@@ -510,82 +603,70 @@ bool testDeleteNodeSuccessorImmediateRightTriggersRRAtRoot()
 
 bool testDeleteNodeSuccessorImmediateRightTriggersLLAtRoot()
 {
-    /*
+    /*}
         ARRANGE
     */
 
-    unsigned int jobId = 1;
-    unsigned int expectedSize = 11;
-    unsigned int expectedWeight = expectedSize * 1024;
+    int PID = 1;
+    size_t expectedSize = 11;
+    int expectedWeight = expectedSize * 1024;
 
-    BST tree;
+    BST tree{};
 
     // 50, 40, 60, 30, 45, 55, 70, 20, 35, 48, 80, 10
 
-    Job A('A', 100);
-    A.setId(jobId++);
-    A.updateVRuntime(50);
+    Process A{PID++, 100};
+    A.setvruntime(50);
 
-    Job B('B', 100);
-    B.setId(jobId++);
-    B.updateVRuntime(40);
+    Process B{PID++, 100};
+    B.setvruntime(40);
 
-    Job C('C', 100);
-    C.setId(jobId++);
-    C.updateVRuntime(60);
+    Process C{PID++, 100};
+    C.setvruntime(60);
 
-    Job D('D', 100);
-    D.setId(jobId++);
-    D.updateVRuntime(30);
+    Process D{PID++, 100};
+    D.setvruntime(30);
 
-    Job E('E', 100);
-    E.setId(jobId++);
-    E.updateVRuntime(45);
+    Process E{PID++, 100};
+    E.setvruntime(45);
 
-    Job F('F', 100);
-    F.setId(jobId++);
-    F.updateVRuntime(55);
+    Process F{PID++, 100};
+    F.setvruntime(55);
 
-    Job G('G', 100);
-    G.setId(jobId++);
-    G.updateVRuntime(70);
+    Process G{PID++, 100};
+    G.setvruntime(70);
 
-    Job H('H', 100);
-    H.setId(jobId++);
-    H.updateVRuntime(20);
+    Process H{PID++, 100};
+    H.setvruntime(20);
 
-    Job I('I', 100);
-    I.setId(jobId++);
-    I.updateVRuntime(35);
+    Process I{PID++, 100};
+    I.setvruntime(35);
 
-    Job J('J', 100);
-    J.setId(jobId++);
-    J.updateVRuntime(48);
+    Process J{PID++, 100};
+    J.setvruntime(48);
 
-    Job K('K', 100);
-    K.setId(jobId++);
-    K.updateVRuntime(80);
+    Process K{PID++, 100};
+    K.setvruntime(80);
 
-    Job L('L', 100);
-    L.setId(jobId++);
-    L.updateVRuntime(10);
+    Process L{PID++, 100};
+    L.setvruntime(10);
 
     /*
         ACT
     */
 
-    tree.insert(&A, 1024);
-    tree.insert(&B, 1024);
-    tree.insert(&C, 1024);
-    tree.insert(&D, 1024);
-    tree.insert(&E, 1024);
-    tree.insert(&F, 1024);
-    tree.insert(&G, 1024);
-    tree.insert(&H, 1024);
-    tree.insert(&I, 1024);
-    tree.insert(&J, 1024);
-    tree.insert(&K, 1024);
-    tree.insert(&L, 1024);
+    tree.insert(&A);
+    tree.insert(&B);
+    tree.insert(&C);
+    tree.insert(&D);
+    tree.insert(&E);
+    tree.insert(&F);
+    tree.insert(&G);
+    tree.insert(&H);
+    tree.insert(&I);
+    tree.insert(&J);
+    tree.insert(&K);
+    tree.insert(&L);
 
     tree.remove(&C);
 
@@ -595,62 +676,62 @@ bool testDeleteNodeSuccessorImmediateRightTriggersLLAtRoot()
         ASSERT
     */
 
-    if (root->getJob() != &B)
+    if (root->getProcess() != &B)
     {
         return false;
     }
 
-    if (root->getLeft()->getJob() != &D)
+    if (root->getLeft()->getProcess() != &D)
     {
         return false;
     }
 
-    if (root->getRight()->getJob() != &A)
+    if (root->getRight()->getProcess() != &A)
     {
         return false;
     }
 
-    if (root->getLeft()->getLeft()->getJob() != &H)
+    if (root->getLeft()->getLeft()->getProcess() != &H)
     {
         return false;
     }
 
-    if (root->getRight()->getLeft()->getJob() != &E)
+    if (root->getRight()->getLeft()->getProcess() != &E)
     {
         return false;
     }
 
-    if (root->getRight()->getRight()->getJob() != &G)
+    if (root->getRight()->getRight()->getProcess() != &G)
     {
         return false;
     }
 
-    if (root->getLeft()->getRight()->getJob() != &I)
+    if (root->getLeft()->getRight()->getProcess() != &I)
     {
         return false;
     }
 
-    if (root->getLeft()->getLeft()->getLeft()->getJob() != &L)
+    if (root->getLeft()->getLeft()->getLeft()->getProcess() != &L)
     {
         return false;
     }
 
-    if (root->getRight()->getLeft()->getRight()->getJob() != &J)
+    if (root->getRight()->getLeft()->getRight()->getProcess() != &J)
     {
         return false;
     }
 
-    if (root->getRight()->getRight()->getLeft()->getJob() != &F)
+    if (root->getRight()->getRight()->getLeft()->getProcess() != &F)
     {
         return false;
     }
 
-    if (root->getRight()->getRight()->getRight()->getJob() != &K)
+    if (root->getRight()->getRight()->getRight()->getProcess() != &K)
     {
         return false;
     }
 
-    if (tree.treeSize() != expectedSize)
+    if (tree.getSize() != expectedSize)
     {
         return false;
     }
@@ -686,53 +767,46 @@ bool testDeleteNodeSuccessorImmediateRight()
         ARRANGE
     */
 
-    unsigned int jobId = 1;
-    unsigned int expectedSize = 6;
-    unsigned int expectedWeight = expectedSize * 1024;
+    int PID = 1;
+    size_t expectedSize = 6;
+    int expectedWeight = expectedSize * 1024;
 
-    BST tree;
+    BST tree{};
 
     // 50, 40, 60, 30, 55, 70, 80
 
-    Job A('A', 100);
-    A.setId(jobId++);
-    A.updateVRuntime(50);
+    Process A{PID++, 100};
+    A.setvruntime(50);
 
-    Job B('B', 100);
-    B.setId(jobId++);
-    B.updateVRuntime(40);
+    Process B{PID++, 100};
+    B.setvruntime(40);
 
-    Job C('C', 100);
-    C.setId(jobId++);
-    C.updateVRuntime(60);
+    Process C{PID++, 100};
+    C.setvruntime(60);
 
-    Job D('D', 100);
-    D.setId(jobId++);
-    D.updateVRuntime(30);
+    Process D{PID++, 100};
+    D.setvruntime(30);
 
-    Job E('E', 100);
-    E.setId(jobId++);
-    E.updateVRuntime(55);
+    Process E{PID++, 100};
+    E.setvruntime(55);
 
-    Job F('F', 100);
-    F.setId(jobId++);
-    F.updateVRuntime(70);
+    Process F{PID++, 100};
+    F.setvruntime(70);
 
-    Job G('G', 100);
-    G.setId(jobId++);
-    G.updateVRuntime(80);
+    Process G{PID++, 100};
+    G.setvruntime(80);
 
     /*
         ACT
     */
 
-    tree.insert(&A, 1024);
-    tree.insert(&B, 1024);
-    tree.insert(&C, 1024);
-    tree.insert(&D, 1024);
-    tree.insert(&E, 1024);
-    tree.insert(&F, 1024);
-    tree.insert(&G, 1024);
+    tree.insert(&A);
+    tree.insert(&B);
+    tree.insert(&C);
+    tree.insert(&D);
+    tree.insert(&E);
+    tree.insert(&F);
+    tree.insert(&G);
 
     tree.remove(&C);
 
@@ -742,37 +816,37 @@ bool testDeleteNodeSuccessorImmediateRight()
         ASSERT
     */
 
-    if (root->getJob() != &A)
+    if (root->getProcess() != &A)
     {
         return false;
     }
 
-    if (root->getLeft()->getJob() != &B)
+    if (root->getLeft()->getProcess() != &B)
     {
         return false;
     }
 
-    if (root->getRight()->getJob() != &F)
+    if (root->getRight()->getProcess() != &F)
     {
         return false;
     }
 
-    if (root->getLeft()->getLeft()->getJob() != &D)
+    if (root->getLeft()->getLeft()->getProcess() != &D)
     {
         return false;
     }
 
-    if (root->getRight()->getLeft()->getJob() != &E)
+    if (root->getRight()->getLeft()->getProcess() != &E)
     {
         return false;
     }
 
-    if (root->getRight()->getRight()->getJob() != &G)
+    if (root->getRight()->getRight()->getProcess() != &G)
     {
         return false;
     }
 
-    if (tree.treeSize() != expectedSize)
+    if (tree.getSize() != expectedSize)
     {
         return false;
     }
@@ -808,78 +882,66 @@ bool testDeleteNodeWithOneChildTriggersRLRotation()
         ARRANGE
     */
 
-    unsigned int jobId = 1;
-    unsigned int expectedSize = 11;
-    unsigned int expectedWeight = expectedSize * 1024;
+    int PID = 1;
+    size_t expectedSize = 11;
+    int expectedWeight = expectedSize * 1024;
 
-    BST tree;
+    BST tree{};
 
     // 50, 40, 60, 30, 45, 55, 70, 20, 52, 65, 80, 63
 
-    Job A('A', 100);
-    A.setId(jobId++);
-    A.updateVRuntime(50);
+    Process A{PID++, 100};
+    A.setvruntime(50);
 
-    Job B('B', 100);
-    B.setId(jobId++);
-    B.updateVRuntime(40);
+    Process B{PID++, 100};
+    B.setvruntime(40);
 
-    Job C('C', 100);
-    C.setId(jobId++);
-    C.updateVRuntime(60);
+    Process C{PID++, 100};
+    C.setvruntime(60);
 
-    Job D('D', 100);
-    D.setId(jobId++);
-    D.updateVRuntime(30);
+    Process D{PID++, 100};
+    D.setvruntime(30);
 
-    Job E('E', 100);
-    E.setId(jobId++);
-    E.updateVRuntime(45);
+    Process E{PID++, 100};
+    E.setvruntime(45);
 
-    Job F('F', 100);
-    F.setId(jobId++);
-    F.updateVRuntime(55);
+    Process F{PID++, 100};
+    F.setvruntime(55);
 
-    Job G('G', 100);
-    G.setId(jobId++);
-    G.updateVRuntime(70);
+    Process G{PID++, 100};
+    G.setvruntime(70);
 
-    Job H('H', 100);
-    H.setId(jobId++);
-    H.updateVRuntime(20);
+    Process H{PID++, 100};
+    H.setvruntime(20);
 
-    Job I('I', 100);
-    I.setId(jobId++);
-    I.updateVRuntime(52);
+    Process I{PID++, 100};
+    I.setvruntime(52);
 
-    Job J('J', 100);
-    J.setId(jobId++);
-    J.updateVRuntime(65);
+    Process J{PID++, 100};
+    J.setvruntime(65);
 
-    Job K('K', 100);
-    K.setId(jobId++);
-    K.updateVRuntime(80);
+    Process K{PID++, 100};
+    K.setvruntime(80);
 
-    Job L('L', 100);
-    L.setId(jobId++);
-    L.updateVRuntime(63);
+    Process L{PID++, 100};
+    L.setvruntime(63);
 
     /*
         ACT
     */
 
-    tree.insert(&A, 1024);
-    tree.insert(&B, 1024);
-    tree.insert(&C, 1024);
-    tree.insert(&D, 1024);
-    tree.insert(&E, 1024);
-    tree.insert(&F, 1024);
-    tree.insert(&G, 1024);
-    tree.insert(&H, 1024);
-    tree.insert(&I, 1024);
-    tree.insert(&J, 1024);
-    tree.insert(&K, 1024);
-    tree.insert(&L, 1024);
+    tree.insert(&A);
+    tree.insert(&B);
+    tree.insert(&C);
+    tree.insert(&D);
+    tree.insert(&E);
+    tree.insert(&F);
+    tree.insert(&G);
+    tree.insert(&H);
+    tree.insert(&I);
+    tree.insert(&J);
+    tree.insert(&K);
+    tree.insert(&L);
 
     tree.remove(&F);
 
@@ -889,62 +951,62 @@ bool testDeleteNodeWithOneChildTriggersRLRotation()
         ASSERT
     */
 
-    if (root->getJob() != &A)
+    if (root->getProcess() != &A)
     {
         return false;
     }
 
-    if (root->getLeft()->getJob() != &B)
+    if (root->getLeft()->getProcess() != &B)
     {
         return false;
     }
 
-    if (root->getRight()->getJob() != &J)
+    if (root->getRight()->getProcess() != &J)
     {
         return false;
     }
 
-    if (root->getLeft()->getLeft()->getJob() != &D)
+    if (root->getLeft()->getLeft()->getProcess() != &D)
     {
         return false;
     }
 
-    if (root->getLeft()->getRight()->getJob() != &E)
+    if (root->getLeft()->getRight()->getProcess() != &E)
     {
         return false;
     }
 
-    if (root->getLeft()->getLeft()->getLeft()->getJob() != &H)
+    if (root->getLeft()->getLeft()->getLeft()->getProcess() != &H)
     {
         return false;
     }
 
-    if (root->getRight()->getLeft()->getJob() != &C)
+    if (root->getRight()->getLeft()->getProcess() != &C)
     {
         return false;
     }
 
-    if (root->getRight()->getRight()->getJob() != &G)
+    if (root->getRight()->getRight()->getProcess() != &G)
     {
         return false;
     }
 
-    if (root->getRight()->getRight()->getRight()->getJob() != &K)
+    if (root->getRight()->getRight()->getRight()->getProcess() != &K)
     {
         return false;
     }
 
-    if (root->getRight()->getLeft()->getLeft()->getJob() != &I)
+    if (root->getRight()->getLeft()->getLeft()->getProcess() != &I)
     {
         return false;
     }
 
-    if (root->getRight()->getLeft()->getRight()->getJob() != &L)
+    if (root->getRight()->getLeft()->getRight()->getProcess() != &L)
     {
         return false;
     }
 
-    if (tree.treeSize() != expectedSize)
+    if (tree.getSize() != expectedSize)
     {
         return false;
     }
@@ -980,78 +1042,66 @@ bool testDeleteNodeWithOneChildTriggersLRRotation()
         ARRANGE
     */
 
-    unsigned int jobId = 1;
-    unsigned int expectedSize = 11;
-    unsigned int expectedWeight = expectedSize * 1024;
+    int PID = 1;
+    size_t expectedSize = 11;
+    int expectedWeight = expectedSize * 1024;
 
-    BST tree;
+    BST tree{};
 
     // 50, 40, 60, 35, 45, 55, 70, 20, 38, 49, 80, 39
 
-    Job A('A', 100);
-    A.setId(jobId++);
-    A.updateVRuntime(50);
+    Process A{PID++, 100};
+    A.setvruntime(50);
 
-    Job B('B', 100);
-    B.setId(jobId++);
-    B.updateVRuntime(40);
+    Process B{PID++, 100};
+    B.setvruntime(40);
 
-    Job C('C', 100);
-    C.setId(jobId++);
-    C.updateVRuntime(60);
+    Process C{PID++, 100};
+    C.setvruntime(60);
 
-    Job D('D', 100);
-    D.setId(jobId++);
-    D.updateVRuntime(35);
+    Process D{PID++, 100};
+    D.setvruntime(35);
 
-    Job E('E', 100);
-    E.setId(jobId++);
-    E.updateVRuntime(45);
+    Process E{PID++, 100};
+    E.setvruntime(45);
 
-    Job F('F', 100);
-    F.setId(jobId++);
-    F.updateVRuntime(55);
+    Process F{PID++, 100};
+    F.setvruntime(55);
 
-    Job G('G', 100);
-    G.setId(jobId++);
-    G.updateVRuntime(70);
+    Process G{PID++, 100};
+    G.setvruntime(70);
 
-    Job H('H', 100);
-    H.setId(jobId++);
-    H.updateVRuntime(20);
+    Process H{PID++, 100};
+    H.setvruntime(20);
 
-    Job I('I', 100);
-    I.setId(jobId++);
-    I.updateVRuntime(38);
+    Process I{PID++, 100};
+    I.setvruntime(38);
 
-    Job J('J', 100);
-    J.setId(jobId++);
-    J.updateVRuntime(49);
+    Process J{PID++, 100};
+    J.setvruntime(49);
 
-    Job K('K', 100);
-    K.setId(jobId++);
-    K.updateVRuntime(80);
+    Process K{PID++, 100};
+    K.setvruntime(80);
 
-    Job L('L', 100);
-    L.setId(jobId++);
-    L.updateVRuntime(39);
+    Process L{PID++, 100};
+    L.setvruntime(39);
 
     /*
         ACT
     */
 
-    tree.insert(&A, 1024);
-    tree.insert(&B, 1024);
-    tree.insert(&C, 1024);
-    tree.insert(&D, 1024);
-    tree.insert(&E, 1024);
-    tree.insert(&F, 1024);
-    tree.insert(&G, 1024);
-    tree.insert(&H, 1024);
-    tree.insert(&I, 1024);
-    tree.insert(&J, 1024);
-    tree.insert(&K, 1024);
-    tree.insert(&L, 1024);
+    tree.insert(&A);
+    tree.insert(&B);
+    tree.insert(&C);
+    tree.insert(&D);
+    tree.insert(&E);
+    tree.insert(&F);
+    tree.insert(&G);
+    tree.insert(&H);
+    tree.insert(&I);
+    tree.insert(&J);
+    tree.insert(&K);
+    tree.insert(&L);
 
     tree.remove(&E);
 
@@ -1061,62 +1111,62 @@ bool testDeleteNodeWithOneChildTriggersLRRotation()
         ASSERT
     */
 
-    if (root->getJob() != &A)
+    if (root->getProcess() != &A)
     {
         return false;
     }
 
-    if (root->getLeft()->getJob() != &I)
+    if (root->getLeft()->getProcess() != &I)
     {
         return false;
     }
 
-    if (root->getRight()->getJob() != &C)
+    if (root->getRight()->getProcess() != &C)
     {
         return false;
     }
 
-    if (root->getLeft()->getLeft()->getJob() != &D)
+    if (root->getLeft()->getLeft()->getProcess() != &D)
     {
         return false;
     }
 
-    if (root->getLeft()->getRight()->getJob() != &B)
+    if (root->getLeft()->getRight()->getProcess() != &B)
     {
         return false;
     }
 
-    if (root->getLeft()->getLeft()->getLeft()->getJob() != &H)
+    if (root->getLeft()->getLeft()->getLeft()->getProcess() != &H)
     {
         return false;
     }
 
-    if (root->getLeft()->getRight()->getLeft()->getJob() != &L)
+    if (root->getLeft()->getRight()->getLeft()->getProcess() != &L)
     {
         return false;
     }
 
-    if (root->getLeft()->getRight()->getRight()->getJob() != &J)
+    if (root->getLeft()->getRight()->getRight()->getProcess() != &J)
     {
         return false;
     }
 
-    if (root->getRight()->getLeft()->getJob() != &F)
+    if (root->getRight()->getLeft()->getProcess() != &F)
     {
         return false;
     }
 
-    if (root->getRight()->getRight()->getJob() != &G)
+    if (root->getRight()->getRight()->getProcess() != &G)
     {
         return false;
     }
 
-    if (root->getRight()->getRight()->getRight()->getJob() != &K)
+    if (root->getRight()->getRight()->getRight()->getProcess() != &K)
     {
         return false;
     }
 
-    if (tree.treeSize() != expectedSize)
+    if (tree.getSize() != expectedSize)
     {
         return false;
     }
@@ -1152,78 +1202,66 @@ bool testDeleteNodeWithOneChildTriggersRRRotation()
         ARRANGE
     */
 
-    unsigned int jobId = 1;
-    unsigned int expectedSize = 11;
-    unsigned int expectedWeight = expectedSize * 1024;
+    int PID = 1;
+    size_t expectedSize = 11;
+    int expectedWeight = expectedSize * 1024;
 
-    BST tree;
+    BST tree{};
 
     // 50, 40, 60, 30, 45, 55, 70, 20, 53, 65, 80, 90
 
-    Job A('A', 100);
-    A.setId(jobId++);
-    A.updateVRuntime(50);
+    Process A{PID++, 100};
+    A.setvruntime(50);
 
-    Job B('B', 100);
-    B.setId(jobId++);
-    B.updateVRuntime(40);
+    Process B{PID++, 100};
+    B.setvruntime(40);
 
-    Job C('C', 100);
-    C.setId(jobId++);
-    C.updateVRuntime(60);
+    Process C{PID++, 100};
+    C.setvruntime(60);
 
-    Job D('D', 100);
-    D.setId(jobId++);
-    D.updateVRuntime(30);
+    Process D{PID++, 100};
+    D.setvruntime(30);
 
-    Job E('E', 100);
-    E.setId(jobId++);
-    E.updateVRuntime(45);
+    Process E{PID++, 100};
+    E.setvruntime(45);
 
-    Job F('F', 100);
-    F.setId(jobId++);
-    F.updateVRuntime(55);
+    Process F{PID++, 100};
+    F.setvruntime(55);
 
-    Job G('G', 100);
-    G.setId(jobId++);
-    G.updateVRuntime(70);
+    Process G{PID++, 100};
+    G.setvruntime(70);
 
-    Job H('H', 100);
-    H.setId(jobId++);
-    H.updateVRuntime(20);
+    Process H{PID++, 100};
+    H.setvruntime(20);
 
-    Job I('I', 100);
-    I.setId(jobId++);
-    I.updateVRuntime(53);
+    Process I{PID++, 100};
+    I.setvruntime(53);
 
-    Job J('J', 100);
-    J.setId(jobId++);
-    J.updateVRuntime(65);
+    Process J{PID++, 100};
+    J.setvruntime(65);
 
-    Job K('K', 100);
-    K.setId(jobId++);
-    K.updateVRuntime(80);
+    Process K{PID++, 100};
+    K.setvruntime(80);
 
-    Job L('L', 100);
-    L.setId(jobId++);
-    L.updateVRuntime(90);
+    Process L{PID++, 100};
+    L.setvruntime(90);
 
     /*
         ACT
     */
 
-    tree.insert(&A, 1024);
-    tree.insert(&B, 1024);
-    tree.insert(&C, 1024);
-    tree.insert(&D, 1024);
-    tree.insert(&E, 1024);
-    tree.insert(&F, 1024);
-    tree.insert(&G, 1024);
-    tree.insert(&H, 1024);
-    tree.insert(&I, 1024);
-    tree.insert(&J, 1024);
-    tree.insert(&K, 1024);
-    tree.insert(&L, 1024);
+    tree.insert(&A);
+    tree.insert(&B);
+    tree.insert(&C);
+    tree.insert(&D);
+    tree.insert(&E);
+    tree.insert(&F);
+    tree.insert(&G);
+    tree.insert(&H);
+    tree.insert(&I);
+    tree.insert(&J);
+    tree.insert(&K);
+    tree.insert(&L);
 
     tree.remove(&F);
 
@@ -1233,62 +1271,62 @@ bool testDeleteNodeWithOneChildTriggersRRRotation()
         ASSERT
     */
 
-    if (root->getJob() != &A)
+    if (root->getProcess() != &A)
     {
         return false;
     }
 
-    if (root->getLeft()->getJob() != &B)
+    if (root->getLeft()->getProcess() != &B)
     {
         return false;
     }
 
-    if (root->getRight()->getJob() != &G)
+    if (root->getRight()->getProcess() != &G)
     {
         return false;
     }
 
-    if (root->getLeft()->getLeft()->getJob() != &D)
+    if (root->getLeft()->getLeft()->getProcess() != &D)
     {
         return false;
     }
 
-    if (root->getLeft()->getRight()->getJob() != &E)
+    if (root->getLeft()->getRight()->getProcess() != &E)
     {
         return false;
     }
 
-    if (root->getLeft()->getLeft()->getLeft()->getJob() != &H)
+    if (root->getLeft()->getLeft()->getLeft()->getProcess() != &H)
     {
         return false;
     }
 
-    if (root->getRight()->getLeft()->getJob() != &C)
+    if (root->getRight()->getLeft()->getProcess() != &C)
     {
         return false;
     }
 
-    if (root->getRight()->getRight()->getJob() != &K)
+    if (root->getRight()->getRight()->getProcess() != &K)
     {
         return false;
     }
 
-    if (root->getRight()->getRight()->getRight()->getJob() != &L)
+    if (root->getRight()->getRight()->getRight()->getProcess() != &L)
     {
         return false;
     }
 
-    if (root->getRight()->getLeft()->getLeft()->getJob() != &I)
+    if (root->getRight()->getLeft()->getLeft()->getProcess() != &I)
     {
         return false;
     }
 
-    if (root->getRight()->getLeft()->getRight()->getJob() != &J)
+    if (root->getRight()->getLeft()->getRight()->getProcess() != &J)
     {
         return false;
     }
 
-    if (tree.treeSize() != expectedSize)
+    if (tree.getSize() != expectedSize)
     {
         return false;
     }
@@ -1324,78 +1362,66 @@ bool testDeleteNodeWithOneChildTriggersLLRotation()
         ARRANGE
     */
 
-    unsigned int jobId = 1;
-    unsigned int expectedSize = 11;
-    unsigned int expectedWeight = expectedSize * 1024;
+    int PID = 1;
+    size_t expectedSize = 11;
+    int expectedWeight = expectedSize * 1024;
 
-    BST tree;
+    BST tree{};
 
     // 50, 40, 60, 30, 45, 55, 70, 20, 35, 46, 80, 10
 
-    Job A('A', 100);
-    A.setId(jobId++);
-    A.updateVRuntime(50);
+    Process A{PID++, 100};
+    A.setvruntime(50);
 
-    Job B('B', 100);
-    B.setId(jobId++);
-    B.updateVRuntime(40);
+    Process B{PID++, 100};
+    B.setvruntime(40);
 
-    Job C('C', 100);
-    C.setId(jobId++);
-    C.updateVRuntime(60);
+    Process C{PID++, 100};
+    C.setvruntime(60);
 
-    Job D('D', 100);
-    D.setId(jobId++);
-    D.updateVRuntime(30);
+    Process D{PID++, 100};
+    D.setvruntime(30);
 
-    Job E('E', 100);
-    E.setId(jobId++);
-    E.updateVRuntime(45);
+    Process E{PID++, 100};
+    E.setvruntime(45);
 
-    Job F('F', 100);
-    F.setId(jobId++);
-    F.updateVRuntime(55);
+    Process F{PID++, 100};
+    F.setvruntime(55);
 
-    Job G('G', 100);
-    G.setId(jobId++);
-    G.updateVRuntime(70);
+    Process G{PID++, 100};
+    G.setvruntime(70);
 
-    Job H('H', 100);
-    H.setId(jobId++);
-    H.updateVRuntime(20);
+    Process H{PID++, 100};
+    H.setvruntime(20);
 
-    Job I('I', 100);
-    I.setId(jobId++);
-    I.updateVRuntime(35);
+    Process I{PID++, 100};
+    I.setvruntime(35);
 
-    Job J('J', 100);
-    J.setId(jobId++);
-    J.updateVRuntime(46);
+    Process J{PID++, 100};
+    J.setvruntime(46);
 
-    Job K('K', 100);
-    K.setId(jobId++);
-    K.updateVRuntime(80);
+    Process K{PID++, 100};
+    K.setvruntime(80);
 
-    Job L('L', 100);
-    L.setId(jobId++);
-    L.updateVRuntime(10);
+    Process L{PID++, 100};
+    L.setvruntime(10);
 
     /*
         ACT
     */
 
-    tree.insert(&A, 1024);
-    tree.insert(&B, 1024);
-    tree.insert(&C, 1024);
-    tree.insert(&D, 1024);
-    tree.insert(&E, 1024);
-    tree.insert(&F, 1024);
-    tree.insert(&G, 1024);
-    tree.insert(&H, 1024);
-    tree.insert(&I, 1024);
-    tree.insert(&J, 1024);
-    tree.insert(&K, 1024);
-    tree.insert(&L, 1024);
+    tree.insert(&A);
+    tree.insert(&B);
+    tree.insert(&C);
+    tree.insert(&D);
+    tree.insert(&E);
+    tree.insert(&F);
+    tree.insert(&G);
+    tree.insert(&H);
+    tree.insert(&I);
+    tree.insert(&J);
+    tree.insert(&K);
+    tree.insert(&L);
 
     tree.remove(&E);
 
@@ -1405,62 +1431,62 @@ bool testDeleteNodeWithOneChildTriggersLLRotation()
         ASSERT
     */
 
-    if (root->getJob() != &A)
+    if (root->getProcess() != &A)
     {
         return false;
     }
 
-    if (root->getLeft()->getJob() != &D)
+    if (root->getLeft()->getProcess() != &D)
     {
         return false;
     }
 
-    if (root->getRight()->getJob() != &C)
+    if (root->getRight()->getProcess() != &C)
     {
         return false;
     }
 
-    if (root->getLeft()->getLeft()->getJob() != &H)
+    if (root->getLeft()->getLeft()->getProcess() != &H)
     {
         return false;
     }
 
-    if (root->getLeft()->getLeft()->getLeft()->getJob() != &L)
+    if (root->getLeft()->getLeft()->getLeft()->getProcess() != &L)
     {
         return false;
     }
 
-    if (root->getLeft()->getRight()->getJob() != &B)
+    if (root->getLeft()->getRight()->getProcess() != &B)
     {
         return false;
     }
 
-    if (root->getLeft()->getRight()->getLeft()->getJob() != &I)
+    if (root->getLeft()->getRight()->getLeft()->getProcess() != &I)
     {
         return false;
     }
 
-    if (root->getLeft()->getRight()->getRight()->getJob() != &J)
+    if (root->getLeft()->getRight()->getRight()->getProcess() != &J)
     {
         return false;
     }
 
-    if (root->getRight()->getLeft()->getJob() != &F)
+    if (root->getRight()->getLeft()->getProcess() != &F)
     {
         return false;
     }
 
-    if (root->getRight()->getRight()->getJob() != &G)
+    if (root->getRight()->getRight()->getProcess() != &G)
     {
         return false;
     }
 
-    if (root->getRight()->getRight()->getRight()->getJob() != &K)
+    if (root->getRight()->getRight()->getRight()->getProcess() != &K)
     {
         return false;
     }
 
-    if (tree.treeSize() != expectedSize)
+    if (tree.getSize() != expectedSize)
     {
         return false;
     }
@@ -1496,53 +1522,46 @@ bool testDeleteNodeWithOneChildTriggersRLRotationAtRoot()
         ARRANGE
     */
 
-    unsigned int jobId = 1;
-    unsigned int expectedSize = 6;
-    unsigned int expectedWeight = expectedSize * 1024;
+    int PID = 1;
+    size_t expectedSize = 6;
+    int expectedWeight = expectedSize * 1024;
 
-    BST tree;
+    BST tree{};
 
     // 50, 40, 60, 30, 55, 70, 58
 
-    Job root('r', 100);
-    root.setId(jobId++);
-    root.updateVRuntime(50);
+    Process root{PID++, 100};
+    root.setvruntime(50);
 
-    Job A('A', 100);
-    A.setId(jobId++);
-    A.updateVRuntime(40);
+    Process A{PID++, 100};
+    A.setvruntime(40);
 
-    Job B('B', 100);
-    B.setId(jobId++);
-    B.updateVRuntime(60);
+    Process B{PID++, 100};
+    B.setvruntime(60);
 
-    Job C('C', 100);
-    C.setId(jobId++);
-    C.updateVRuntime(30);
+    Process C{PID++, 100};
+    C.setvruntime(30);
 
-    Job D('D', 100);
-    D.setId(jobId++);
-    D.updateVRuntime(55);
+    Process D{PID++, 100};
+    D.setvruntime(55);
 
-    Job E('E', 100);
-    E.setId(jobId++);
-    E.updateVRuntime(70);
+    Process E{PID++, 100};
+    E.setvruntime(70);
 
-    Job F('F', 100);
-    F.setId(jobId++);
-    F.updateVRuntime(58);
+    Process F{PID++, 100};
+    F.setvruntime(58);
 
     /*
         ACT
     */
 
-    tree.insert(&root, 1024);
-    tree.insert(&A, 1024);
-    tree.insert(&B, 1024);
-    tree.insert(&C, 1024);
-    tree.insert(&D, 1024);
-    tree.insert(&E, 1024);
-    tree.insert(&F, 1024);
+    tree.insert(&root);
+    tree.insert(&A);
+    tree.insert(&B);
+    tree.insert(&C);
+    tree.insert(&D);
+    tree.insert(&E);
+    tree.insert(&F);
 
     tree.remove(&A);
 
@@ -1552,37 +1571,37 @@ bool testDeleteNodeWithOneChildTriggersRLRotationAtRoot()
         ASSERT
     */
 
-    if (newRoot->getJob() != &D)
+    if (newRoot->getProcess() != &D)
     {
         return false;
     }
 
-    if (newRoot->getLeft()->getJob() != &root)
+    if (newRoot->getLeft()->getProcess() != &root)
     {
         return false;
     }
 
-    if (newRoot->getRight()->getJob() != &B)
+    if (newRoot->getRight()->getProcess() != &B)
     {
         return false;
     }
 
-    if (newRoot->getLeft()->getLeft()->getJob() != &C)
+    if (newRoot->getLeft()->getLeft()->getProcess() != &C)
     {
         return false;
     }
 
-    if (newRoot->getRight()->getRight()->getJob() != &E)
+    if (newRoot->getRight()->getRight()->getProcess() != &E)
     {
         return false;
     }
 
-    if (newRoot->getRight()->getLeft()->getJob() != &F)
+    if (newRoot->getRight()->getLeft()->getProcess() != &F)
     {
         return false;
     }
 
-    if (tree.treeSize() != expectedSize)
+    if (tree.getSize() != expectedSize)
     {
         return false;
     }
@@ -1618,53 +1637,46 @@ bool testDeleteNodeWithOneChildTriggersLRRotationAtRoot()
         ARRANGE
     */
 
-    unsigned int jobId = 1;
-    unsigned int expectedSize = 6;
-    unsigned int expectedWeight = expectedSize * 1024;
+    int PID = 1;
+    size_t expectedSize = 6;
+    int expectedWeight = expectedSize * 1024;
 
-    BST tree;
+    BST tree{};
 
     // 50, 40, 60, 30, 48, 70, 45
 
-    Job root('r', 100);
-    root.setId(jobId++);
-    root.updateVRuntime(50);
+    Process root{PID++, 100};
+    root.setvruntime(50);
 
-    Job A('A', 100);
-    A.setId(jobId++);
-    A.updateVRuntime(40);
+    Process A{PID++, 100};
+    A.setvruntime(40);
 
-    Job B('B', 100);
-    B.setId(jobId++);
-    B.updateVRuntime(60);
+    Process B{PID++, 100};
+    B.setvruntime(60);
 
-    Job C('C', 100);
-    C.setId(jobId++);
-    C.updateVRuntime(30);
+    Process C{PID++, 100};
+    C.setvruntime(30);
 
-    Job D('D', 100);
-    D.setId(jobId++);
-    D.updateVRuntime(48);
+    Process D{PID++, 100};
+    D.setvruntime(48);
 
-    Job E('E', 100);
-    E.setId(jobId++);
-    E.updateVRuntime(70);
+    Process E{PID++, 100};
+    E.setvruntime(70);
 
-    Job F('F', 100);
-    F.setId(jobId++);
-    F.updateVRuntime(45);
+    Process F{PID++, 100};
+    F.setvruntime(45);
 
     /*
         ACT
     */
 
-    tree.insert(&root, 1024);
-    tree.insert(&A, 1024);
-    tree.insert(&B, 1024);
-    tree.insert(&C, 1024);
-    tree.insert(&D, 1024);
-    tree.insert(&E, 1024);
-    tree.insert(&F, 1024);
+    tree.insert(&root);
+    tree.insert(&A);
+    tree.insert(&B);
+    tree.insert(&C);
+    tree.insert(&D);
+    tree.insert(&E);
+    tree.insert(&F);
 
     tree.remove(&B);
 
@@ -1674,37 +1686,37 @@ bool testDeleteNodeWithOneChildTriggersLRRotationAtRoot()
         ASSERT
     */
 
-    if (newRoot->getJob() != &D)
+    if (newRoot->getProcess() != &D)
     {
         return false;
     }
 
-    if (newRoot->getLeft()->getJob() != &A)
+    if (newRoot->getLeft()->getProcess() != &A)
     {
         return false;
     }
 
-    if (newRoot->getRight()->getJob() != &root)
+    if (newRoot->getRight()->getProcess() != &root)
     {
         return false;
     }
 
-    if (newRoot->getLeft()->getLeft()->getJob() != &C)
+    if (newRoot->getLeft()->getLeft()->getProcess() != &C)
     {
         return false;
     }
 
-    if (newRoot->getRight()->getRight()->getJob() != &E)
+    if (newRoot->getRight()->getRight()->getProcess() != &E)
     {
         return false;
     }
 
-    if (newRoot->getLeft()->getRight()->getJob() != &F)
+    if (newRoot->getLeft()->getRight()->getProcess() != &F)
     {
         return false;
     }
 
-    if (tree.treeSize() != expectedSize)
+    if (tree.getSize() != expectedSize)
     {
         return false;
     }
@@ -1740,58 +1752,50 @@ bool testDeleteNodeRightOfParentWithOneChildTriggersLLRotationAtRoot()
         ARRANGE
     */
 
-    unsigned int jobId = 1;
-    unsigned int expectedSize = 7;
-    unsigned int expectedWeight = expectedSize * 1024;
+    int PID = 1;
+    size_t expectedSize = 7;
+    int expectedWeight = expectedSize * 1024;
 
-    BST tree;
+    BST tree{};
 
     // 50, 40, 60, 30, 55, 70, 52, 80
 
-    Job root('r', 100);
-    root.setId(jobId++);
-    root.updateVRuntime(50);
+    Process root{PID++, 100};
+    root.setvruntime(50);
 
-    Job A('A', 100);
-    A.setId(jobId++);
-    A.updateVRuntime(40);
+    Process A{PID++, 100};
+    A.setvruntime(40);
 
-    Job B('B', 100);
-    B.setId(jobId++);
-    B.updateVRuntime(60);
+    Process B{PID++, 100};
+    B.setvruntime(60);
 
-    Job C('C', 100);
-    C.setId(jobId++);
-    C.updateVRuntime(30);
+    Process C{PID++, 100};
+    C.setvruntime(30);
 
-    Job D('D', 100);
-    D.setId(jobId++);
-    D.updateVRuntime(55);
+    Process D{PID++, 100};
+    D.setvruntime(55);
 
-    Job E('E', 100);
-    E.setId(jobId++);
-    E.updateVRuntime(70);
+    Process E{PID++, 100};
+    E.setvruntime(70);
 
-    Job F('F', 100);
-    F.setId(jobId++);
-    F.updateVRuntime(52);
+    Process F{PID++, 100};
+    F.setvruntime(52);
 
-    Job G('G', 100);
-    G.setId(jobId++);
-    G.updateVRuntime(80);
+    Process G{PID++, 100};
+    G.setvruntime(80);
 
     /*
         ACT
     */
 
-    tree.insert(&root, 1024);
-    tree.insert(&A, 1024);
-    tree.insert(&B, 1024);
-    tree.insert(&C, 1024);
-    tree.insert(&D, 1024);
-    tree.insert(&E, 1024);
-    tree.insert(&F, 1024);
-    tree.insert(&G, 1024);
+    tree.insert(&root);
+    tree.insert(&A);
+    tree.insert(&B);
+    tree.insert(&C);
+    tree.insert(&D);
+    tree.insert(&E);
+    tree.insert(&F);
+    tree.insert(&G);
 
     tree.remove(&A);
 
@@ -1801,42 +1805,42 @@ bool testDeleteNodeRightOfParentWithOneChildTriggersLLRotationAtRoot()
         ASSERT
     */
 
-    if (newRoot->getJob() != &B)
+    if (newRoot->getProcess() != &B)
     {
         return false;
     }
 
-    if (newRoot->getLeft()->getJob() != &root)
+    if (newRoot->getLeft()->getProcess() != &root)
     {
         return false;
     }
 
-    if (newRoot->getRight()->getJob() != &E)
+    if (newRoot->getRight()->getProcess() != &E)
     {
         return false;
     }
 
-    if (newRoot->getLeft()->getLeft()->getJob() != &C)
+    if (newRoot->getLeft()->getLeft()->getProcess() != &C)
     {
         return false;
     }
 
-    if (newRoot->getRight()->getRight()->getJob() != &G)
+    if (newRoot->getRight()->getRight()->getProcess() != &G)
     {
         return false;
     }
 
-    if (newRoot->getLeft()->getRight()->getJob() != &D)
+    if (newRoot->getLeft()->getRight()->getProcess() != &D)
     {
         return false;
     }
 
-    if (newRoot->getLeft()->getRight()->getLeft()->getJob() != &F)
+    if (newRoot->getLeft()->getRight()->getLeft()->getProcess() != &F)
     {
         return false;
     }
 
-    if (tree.treeSize() != expectedSize)
+    if (tree.getSize() != expectedSize)
     {
         return false;
     }
@@ -1872,58 +1876,50 @@ bool testDeleteNodeLeftOfParentWithOneChildTriggersLLRotationAtRoot()
         ARRANGE
     */
 
-    unsigned int jobId = 1;
-    unsigned int expectedSize = 7;
-    unsigned int expectedWeight = expectedSize * 1024;
+    int PID = 1;
+    size_t expectedSize = 7;
+    int expectedWeight = expectedSize * 1024;
 
-    BST tree;
+    BST tree{};
 
     // 50, 40, 60, 30, 45, 70, 20, 48
 
-    Job root('r', 100);
-    root.setId(jobId++);
-    root.updateVRuntime(50);
+    Process root{PID++, 100};
+    root.setvruntime(50);
 
-    Job A('A', 100);
-    A.setId(jobId++);
-    A.updateVRuntime(40);
+    Process A{PID++, 100};
+    A.setvruntime(40);
 
-    Job B('B', 100);
-    B.setId(jobId++);
-    B.updateVRuntime(60);
+    Process B{PID++, 100};
+    B.setvruntime(60);
 
-    Job C('C', 100);
-    C.setId(jobId++);
-    C.updateVRuntime(30);
+    Process C{PID++, 100};
+    C.setvruntime(30);
 
-    Job D('D', 100);
-    D.setId(jobId++);
-    D.updateVRuntime(45);
+    Process D{PID++, 100};
+    D.setvruntime(45);
 
-    Job E('E', 100);
-    E.setId(jobId++);
-    E.updateVRuntime(70);
+    Process E{PID++, 100};
+    E.setvruntime(70);
 
-    Job F('F', 100);
-    F.setId(jobId++);
-    F.updateVRuntime(20);
+    Process F{PID++, 100};
+    F.setvruntime(20);
 
-    Job G('G', 100);
-    G.setId(jobId++);
-    G.updateVRuntime(48);
+    Process G{PID++, 100};
+    G.setvruntime(48);
 
     /*
         ACT
     */
 
-    tree.insert(&root, 1024);
-    tree.insert(&A, 1024);
-    tree.insert(&B, 1024);
-    tree.insert(&C, 1024);
-    tree.insert(&D, 1024);
-    tree.insert(&E, 1024);
-    tree.insert(&F, 1024);
-    tree.insert(&G, 1024);
+    tree.insert(&root);
+    tree.insert(&A);
+    tree.insert(&B);
+    tree.insert(&C);
+    tree.insert(&D);
+    tree.insert(&E);
+    tree.insert(&F);
+    tree.insert(&G);
 
     tree.remove(&B);
 
@@ -1933,42 +1929,42 @@ bool testDeleteNodeLeftOfParentWithOneChildTriggersLLRotationAtRoot()
         ASSERT
     */
 
-    if (newRoot->getJob() != &A)
+    if (newRoot->getProcess() != &A)
     {
         return false;
     }
 
-    if (newRoot->getLeft()->getJob() != &C)
+    if (newRoot->getLeft()->getProcess() != &C)
     {
         return false;
     }
 
-    if (newRoot->getRight()->getJob() != &root)
+    if (newRoot->getRight()->getProcess() != &root)
     {
         return false;
     }
 
-    if (newRoot->getLeft()->getLeft()->getJob() != &F)
+    if (newRoot->getLeft()->getLeft()->getProcess() != &F)
     {
         return false;
     }
 
-    if (newRoot->getRight()->getLeft()->getJob() != &D)
+    if (newRoot->getRight()->getLeft()->getProcess() != &D)
     {
         return false;
     }
 
-    if (newRoot->getRight()->getRight()->getJob() != &E)
+    if (newRoot->getRight()->getRight()->getProcess() != &E)
     {
         return false;
     }
 
-    if (newRoot->getRight()->getLeft()->getRight()->getJob() != &G)
+    if (newRoot->getRight()->getLeft()->getRight()->getProcess() != &G)
     {
         return false;
     }
 
-    if (tree.treeSize() != expectedSize)
+    if (tree.getSize() != expectedSize)
     {
         return false;
     }
@@ -2004,38 +2000,34 @@ bool testDeleteNodeRightOfParentWithOneChild()
         ARRANGE
     */
 
-    unsigned int jobId = 1;
-    unsigned int expectedSize = 3;
-    unsigned int expectedWeight = expectedSize * 1024;
+    int PID = 1;
+    size_t expectedSize = 3;
+    int expectedWeight = expectedSize * 1024;
 
-    BST tree;
+    BST tree{};
 
     // 50, 40, 60, 55
 
-    Job A('A', 100);
-    A.setId(jobId++);
-    A.updateVRuntime(50);
+    Process A{PID++, 100};
+    A.setvruntime(50);
 
-    Job B('B', 100);
-    B.setId(jobId++);
-    B.updateVRuntime(40);
+    Process B{PID++, 100};
+    B.setvruntime(40);
 
-    Job C('C', 100);
-    C.setId(jobId++);
-    C.updateVRuntime(60);
+    Process C{PID++, 100};
+    C.setvruntime(60);
 
-    Job D('D', 100);
-    D.setId(jobId++);
-    D.updateVRuntime(55);
+    Process D{PID++, 100};
+    D.setvruntime(55);
 
     /*
         ACT
     */
 
-    tree.insert(&A, 1024);
-    tree.insert(&B, 1024);
-    tree.insert(&C, 1024);
-    tree.insert(&D, 1024);
+    tree.insert(&A);
+    tree.insert(&B);
+    tree.insert(&C);
+    tree.insert(&D);
 
     tree.remove(&C);
 
@@ -2044,22 +2036,22 @@ bool testDeleteNodeRightOfParentWithOneChild()
         ASSERT
     */
 
-    if (root->getJob() != &A)
+    if (root->getProcess() != &A)
     {
         return false;
     }
 
-    if (root->getLeft()->getJob() != &B)
+    if (root->getLeft()->getProcess() != &B)
     {
         return false;
     }
 
-    if (root->getRight()->getJob() != &D)
+    if (root->getRight()->getProcess() != &D)
     {
         return false;
     }
 
-    if (tree.treeSize() != expectedSize)
+    if (tree.getSize() != expectedSize)
     {
         return false;
     }
@@ -2095,62 +2087,59 @@ bool testDeleteNodeLeftOfParentWithOneChild()
         ARRANGE
     */
 
-    unsigned int jobId = 1;
-    unsigned int expectedSize = 3;
-    unsigned int expectedWeight = expectedSize * 1024;
+    int PID = 1;
+    size_t expectedSize = 3;
+    int expectedWeight = expectedSize * 1024;
 
-    BST tree;
+    BST tree{};
 
     // 50, 40, 60, 30
 
-    Job A('A', 100);
-    A.setId(jobId++);
-    A.updateVRuntime(50);
+    Process A{PID++, 100};
+    A.setvruntime(50);
 
-    Job B('B', 100);
-    B.setId(jobId++);
-    B.updateVRuntime(40);
+    Process B{PID++, 100};
+    B.setvruntime(40);
 
-    Job C('C', 100);
-    C.setId(jobId++);
-    C.updateVRuntime(60);
+    Process C{PID++, 100};
+    C.setvruntime(60);
 
-    Job D('D', 100);
-    D.setId(jobId++);
-    D.updateVRuntime(30);
+    Process D{PID++, 100};
+    D.setvruntime(30);
 
     /*
         ACT
     */
 
-    tree.insert(&A, 1024);
-    tree.insert(&B, 1024);
-    tree.insert(&C, 1024);
-    tree.insert(&D, 1024);
+    tree.insert(&A);
+    tree.insert(&B);
+    tree.insert(&C);
+    tree.insert(&D);
 
     tree.remove(&B);
 
     const Node *root = tree.getRoot();
+
     /*
         ASSERT
     */
 
-    if (root->getJob() != &A)
+    if (root->getProcess() != &A)
     {
         return false;
     }
 
-    if (root->getLeft()->getJob() != &D)
+    if (root->getLeft()->getProcess() != &D)
     {
         return false;
     }
 
-    if (root->getRight()->getJob() != &C)
+    if (root->getRight()->getProcess() != &C)
     {
         return false;
     }
 
-    if (tree.treeSize() != expectedSize)
+    if (tree.getSize() != expectedSize)
     {
         return false;
     }
@@ -2186,31 +2175,28 @@ bool testDeleteLeafNode()
         ARRANGE
     */
 
-    unsigned int jobId = 1;
-    unsigned int expectedSize = 2;
-    unsigned int expectedWeight = expectedSize * 1024;
+    int PID = 1;
+    size_t expectedSize = 2;
+    int expectedWeight = expectedSize * 1024;
 
-    BST tree;
+    BST tree{};
 
-    Job A('A', 100);
-    A.setId(jobId++);
-    A.updateVRuntime(50);
+    Process A{PID++, 100};
+    A.setvruntime(50);
 
-    Job B('B', 100);
-    B.setId(jobId++);
-    B.updateVRuntime(40);
+    Process B{PID++, 100};
+    B.setvruntime(40);
 
-    Job C('C', 100);
-    C.setId(jobId++);
-    C.updateVRuntime(60);
+    Process C{PID++, 100};
+    C.setvruntime(60);
 
     /*
         ACT
     */
 
-    tree.insert(&A, 1024);
-    tree.insert(&B, 1024);
-    tree.insert(&C, 1024);
+    tree.insert(&A);
+    tree.insert(&B);
+    tree.insert(&C);
 
     tree.remove(&C);
 
@@ -2220,17 +2206,17 @@ bool testDeleteLeafNode()
         ASSERT
     */
 
-    if (root->getJob() != &A)
+    if (root->getProcess() != &A)
     {
         return false;
     }
 
-    if (root->getLeft()->getJob() != &B)
+    if (root->getLeft()->getProcess() != &B)
     {
         return false;
     }
 
-    if (tree.treeSize() != expectedSize)
+    if (tree.getSize() != expectedSize)
     {
         return false;
     }
@@ -2266,38 +2252,34 @@ bool testDeleteLeafTriggersLLRotationAtRoot()
         ARRANGE
     */
 
-    unsigned int jobId = 1;
-    unsigned int expectedSize = 3;
-    unsigned int expectedWeight = expectedSize * 1024;
+    int PID = 1;
+    size_t expectedSize = 3;
+    int expectedWeight = expectedSize * 1024;
 
-    BST tree;
+    BST tree{};
 
     // 50, 40, 60, 70
 
-    Job root('r', 100);
-    root.setId(jobId++);
-    root.updateVRuntime(50);
+    Process root{PID++, 100};
+    root.setvruntime(50);
 
-    Job A('A', 100);
-    A.setId(jobId++);
-    A.updateVRuntime(40);
+    Process A{PID++, 100};
+    A.setvruntime(40);
 
-    Job B('B', 100);
-    B.setId(jobId++);
-    B.updateVRuntime(60);
+    Process B{PID++, 100};
+    B.setvruntime(60);
 
-    Job C('C', 100);
-    C.setId(jobId++);
-    C.updateVRuntime(70);
+    Process C{PID++, 100};
+    C.setvruntime(70);
 
     /*
         ACT
     */
 
-    tree.insert(&root, 1024);
-    tree.insert(&A, 1024);
-    tree.insert(&B, 1024);
-    tree.insert(&C, 1024);
+    tree.insert(&root);
+    tree.insert(&A);
+    tree.insert(&B);
+    tree.insert(&C);
 
     tree.remove(&A);
 
@@ -2307,22 +2289,22 @@ bool testDeleteLeafTriggersLLRotationAtRoot()
         ASSERT
     */
 
-    if (newRoot->getJob() != &B)
+    if (newRoot->getProcess() != &B)
     {
         return false;
     }
 
-    if (newRoot->getLeft()->getJob() != &root)
+    if (newRoot->getLeft()->getProcess() != &root)
     {
         return false;
     }
 
-    if (newRoot->getRight()->getJob() != &C)
+    if (newRoot->getRight()->getProcess() != &C)
     {
         return false;
     }
 
-    if (tree.treeSize() != expectedSize)
+    if (tree.getSize() != expectedSize)
     {
         return false;
     }
@@ -2358,38 +2340,34 @@ bool testDeleteLeafTriggersRRRotationAtRoot()
         ARRANGE
     */
 
-    unsigned int jobId = 1;
-    unsigned int expectedSize = 3;
-    unsigned int expectedWeight = expectedSize * 1024;
+    int PID = 1;
+    size_t expectedSize = 3;
+    int expectedWeight = expectedSize * 1024;
 
-    BST tree;
+    BST tree{};
 
     // 50, 40, 60, 30
 
-    Job root('r', 100);
-    root.setId(jobId++);
-    root.updateVRuntime(50);
+    Process root{PID++, 100};
+    root.setvruntime(50);
 
-    Job A('A', 100);
-    A.setId(jobId++);
-    A.updateVRuntime(40);
+    Process A{PID++, 100};
+    A.setvruntime(40);
 
-    Job B('B', 100);
-    B.setId(jobId++);
-    B.updateVRuntime(60);
+    Process B{PID++, 100};
+    B.setvruntime(60);
 
-    Job C('C', 100);
-    C.setId(jobId++);
-    C.updateVRuntime(30);
+    Process C{PID++, 100};
+    C.setvruntime(30);
 
     /*
         ACT
     */
 
-    tree.insert(&root, 1024);
-    tree.insert(&A, 1024);
-    tree.insert(&B, 1024);
-    tree.insert(&C, 1024);
+    tree.insert(&root);
+    tree.insert(&A);
+    tree.insert(&B);
+    tree.insert(&C);
 
     tree.remove(&B);
 
@@ -2399,22 +2377,22 @@ bool testDeleteLeafTriggersRRRotationAtRoot()
         ASSERT
     */
 
-    if (newRoot->getJob() != &A)
+    if (newRoot->getProcess() != &A)
     {
         return false;
     }
 
-    if (newRoot->getLeft()->getJob() != &C)
+    if (newRoot->getLeft()->getProcess() != &C)
     {
         return false;
     }
 
-    if (newRoot->getRight()->getJob() != &root)
+    if (newRoot->getRight()->getProcess() != &root)
     {
         return false;
     }
 
-    if (tree.treeSize() != expectedSize)
+    if (tree.getSize() != expectedSize)
     {
         return false;
     }
@@ -2450,53 +2428,46 @@ bool testDeleteLeafNodeTriggersLLRotationOnParent()
         ARRANGE
     */
 
-    unsigned int jobId = 1;
-    unsigned int expectedSize = 6;
-    unsigned int expectedWeight = expectedSize * 1024;
+    int PID = 1;
+    size_t expectedSize = 6;
+    int expectedWeight = expectedSize * 1024;
 
-    BST tree;
+    BST tree{};
 
     // 50, 40, 60, 30, 55, 70, 80
 
-    Job A('A', 100);
-    A.setId(jobId++);
-    A.updateVRuntime(50);
+    Process A{PID++, 100};
+    A.setvruntime(50);
 
-    Job B('B', 100);
-    B.setId(jobId++);
-    B.updateVRuntime(40);
+    Process B{PID++, 100};
+    B.setvruntime(40);
 
-    Job C('C', 100);
-    C.setId(jobId++);
-    C.updateVRuntime(60);
+    Process C{PID++, 100};
+    C.setvruntime(60);
 
-    Job D('D', 100);
-    D.setId(jobId++);
-    D.updateVRuntime(30);
+    Process D{PID++, 100};
+    D.setvruntime(30);
 
-    Job E('E', 100);
-    E.setId(jobId++);
-    E.updateVRuntime(55);
+    Process E{PID++, 100};
+    E.setvruntime(55);
 
-    Job F('F', 100);
-    F.setId(jobId++);
-    F.updateVRuntime(70);
+    Process F{PID++, 100};
+    F.setvruntime(70);
 
-    Job G('G', 100);
-    G.setId(jobId++);
-    G.updateVRuntime(80);
+    Process G{PID++, 100};
+    G.setvruntime(80);
 
     /*
         ACT
     */
 
-    tree.insert(&A, 1024);
-    tree.insert(&B, 1024);
-    tree.insert(&C, 1024);
-    tree.insert(&D, 1024);
-    tree.insert(&E, 1024);
-    tree.insert(&F, 1024);
-    tree.insert(&G, 1024);
+    tree.insert(&A);
+    tree.insert(&B);
+    tree.insert(&C);
+    tree.insert(&D);
+    tree.insert(&E);
+    tree.insert(&F);
+    tree.insert(&G);
 
     tree.remove(&E);
 
@@ -2506,37 +2477,37 @@ bool testDeleteLeafNodeTriggersLLRotationOnParent()
         ASSERT
     */
 
-    if (root->getJob() != &A)
+    if (root->getProcess() != &A)
     {
         return false;
     }
 
-    if (root->getLeft()->getJob() != &B)
+    if (root->getLeft()->getProcess() != &B)
     {
         return false;
     }
 
-    if (root->getLeft()->getLeft()->getJob() != &D)
+    if (root->getLeft()->getLeft()->getProcess() != &D)
     {
         return false;
     }
 
-    if (root->getRight()->getJob() != &F)
+    if (root->getRight()->getProcess() != &F)
     {
         return false;
     }
 
-    if (root->getRight()->getLeft()->getJob() != &C)
+    if (root->getRight()->getLeft()->getProcess() != &C)
     {
         return false;
     }
 
-    if (root->getRight()->getRight()->getJob() != &G)
+    if (root->getRight()->getRight()->getProcess() != &G)
     {
         return false;
     }
 
-    if (tree.treeSize() != expectedSize)
+    if (tree.getSize() != expectedSize)
     {
         return false;
     }
@@ -2572,53 +2543,46 @@ bool testDeleteLeafNodeTriggersLRRotationOnParent()
         ARRANGE
     */
 
-    unsigned int jobId = 1;
-    unsigned int expectedSize = 6;
-    unsigned int expectedWeight = expectedSize * 1024;
+    int PID = 1;
+    size_t expectedSize = 6;
+    int expectedWeight = expectedSize * 1024;
 
-    BST tree;
+    BST tree{};
 
     // 50, 40, 60, 30, 45, 70, 35
 
-    Job A('A', 100);
-    A.setId(jobId++);
-    A.updateVRuntime(50);
+    Process A{PID++, 100};
+    A.setvruntime(50);
 
-    Job B('B', 100);
-    B.setId(jobId++);
-    B.updateVRuntime(40);
+    Process B{PID++, 100};
+    B.setvruntime(40);
 
-    Job C('C', 100);
-    C.setId(jobId++);
-    C.updateVRuntime(60);
+    Process C{PID++, 100};
+    C.setvruntime(60);
 
-    Job D('D', 100);
-    D.setId(jobId++);
-    D.updateVRuntime(30);
+    Process D{PID++, 100};
+    D.setvruntime(30);
 
-    Job E('E', 100);
-    E.setId(jobId++);
-    E.updateVRuntime(45);
+    Process E{PID++, 100};
+    E.setvruntime(45);
 
-    Job F('F', 100);
-    F.setId(jobId++);
-    F.updateVRuntime(70);
+    Process F{PID++, 100};
+    F.setvruntime(70);
 
-    Job G('G', 100);
-    G.setId(jobId++);
-    G.updateVRuntime(35);
+    Process G{PID++, 100};
+    G.setvruntime(35);
 
     /*
         ACT
     */
 
-    tree.insert(&A, 1024);
-    tree.insert(&B, 1024);
-    tree.insert(&C, 1024);
-    tree.insert(&D, 1024);
-    tree.insert(&E, 1024);
-    tree.insert(&F, 1024);
-    tree.insert(&G, 1024);
+    tree.insert(&A);
+    tree.insert(&B);
+    tree.insert(&C);
+    tree.insert(&D);
+    tree.insert(&E);
+    tree.insert(&F);
+    tree.insert(&G);
 
     tree.remove(&E);
 
@@ -2628,37 +2592,37 @@ bool testDeleteLeafNodeTriggersLRRotationOnParent()
         ASSERT
     */
 
-    if (root->getJob() != &A)
+    if (root->getProcess() != &A)
     {
         return false;
     }
 
-    if (root->getLeft()->getJob() != &G)
+    if (root->getLeft()->getProcess() != &G)
     {
         return false;
     }
 
-    if (root->getLeft()->getLeft()->getJob() != &D)
+    if (root->getLeft()->getLeft()->getProcess() != &D)
     {
         return false;
     }
 
-    if (root->getRight()->getJob() != &C)
+    if (root->getRight()->getProcess() != &C)
     {
         return false;
     }
 
-    if (root->getRight()->getRight()->getJob() != &F)
+    if (root->getRight()->getRight()->getProcess() != &F)
     {
         return false;
     }
 
-    if (root->getLeft()->getRight()->getJob() != &B)
+    if (root->getLeft()->getRight()->getProcess() != &B)
     {
         return false;
     }
 
-    if (tree.treeSize() != expectedSize)
+    if (tree.getSize() != expectedSize)
     {
         return false;
     }
@@ -2694,53 +2658,46 @@ bool testDeleteLeafNodeTriggersRRRotationOnParent()
         ARRANGE
     */
 
-    unsigned int jobId = 1;
-    unsigned int expectedSize = 6;
-    unsigned int expectedWeight = expectedSize * 1024;
+    int PID = 1;
+    size_t expectedSize = 6;
+    int expectedWeight = expectedSize * 1024;
 
-    BST tree;
+    BST tree{};
 
     // 50, 40, 60, 30, 45, 70, 20
 
-    Job A('A', 100);
-    A.setId(jobId++);
-    A.updateVRuntime(50);
+    Process A{PID++, 100};
+    A.setvruntime(50);
 
-    Job B('B', 100);
-    B.setId(jobId++);
-    B.updateVRuntime(40);
+    Process B{PID++, 100};
+    B.setvruntime(40);
 
-    Job C('C', 100);
-    C.setId(jobId++);
-    C.updateVRuntime(60);
+    Process C{PID++, 100};
+    C.setvruntime(60);
 
-    Job D('D', 100);
-    D.setId(jobId++);
-    D.updateVRuntime(30);
+    Process D{PID++, 100};
+    D.setvruntime(30);
 
-    Job E('E', 100);
-    E.setId(jobId++);
-    E.updateVRuntime(45);
+    Process E{PID++, 100};
+    E.setvruntime(45);
 
-    Job F('F', 100);
-    F.setId(jobId++);
-    F.updateVRuntime(70);
+    Process F{PID++, 100};
+    F.setvruntime(70);
 
-    Job G('G', 100);
-    G.setId(jobId++);
-    G.updateVRuntime(20);
+    Process G{PID++, 100};
+    G.setvruntime(20);
 
     /*
         ACT
     */
 
-    tree.insert(&A, 1024);
-    tree.insert(&B, 1024);
-    tree.insert(&C, 1024);
-    tree.insert(&D, 1024);
-    tree.insert(&E, 1024);
-    tree.insert(&F, 1024);
-    tree.insert(&G, 1024);
+    tree.insert(&A);
+    tree.insert(&B);
+    tree.insert(&C);
+    tree.insert(&D);
+    tree.insert(&E);
+    tree.insert(&F);
+    tree.insert(&G);
 
     tree.remove(&E);
 
@@ -2750,37 +2707,37 @@ bool testDeleteLeafNodeTriggersRRRotationOnParent()
         ASSERT
     */
 
-    if (root->getJob() != &A)
+    if (root->getProcess() != &A)
     {
         return false;
     }
 
-    if (root->getLeft()->getJob() != &D)
+    if (root->getLeft()->getProcess() != &D)
     {
         return false;
     }
 
-    if (root->getLeft()->getLeft()->getJob() != &G)
+    if (root->getLeft()->getLeft()->getProcess() != &G)
     {
         return false;
     }
 
-    if (root->getRight()->getJob() != &C)
+    if (root->getRight()->getProcess() != &C)
     {
         return false;
     }
 
-    if (root->getRight()->getRight()->getJob() != &F)
+    if (root->getRight()->getRight()->getProcess() != &F)
     {
         return false;
     }
 
-    if (root->getLeft()->getRight()->getJob() != &B)
+    if (root->getLeft()->getRight()->getProcess() != &B)
     {
         return false;
     }
 
-    if (tree.treeSize() != expectedSize)
+    if (tree.getSize() != expectedSize)
     {
         return false;
     }
@@ -2816,53 +2773,46 @@ bool testDeleteLeafNodeTriggersRLRotationOnParent()
         ARRANGE
     */
 
-    unsigned int jobId = 1;
-    unsigned int expectedSize = 6;
-    unsigned int expectedWeight = expectedSize * 1024;
+    int PID = 1;
+    size_t expectedSize = 6;
+    int expectedWeight = expectedSize * 1024;
 
-    BST tree;
+    BST tree{};
 
     // 50, 40, 60, 30, 55, 70, 65
 
-    Job A('A', 100);
-    A.setId(jobId++);
-    A.updateVRuntime(50);
+    Process A{PID++, 100};
+    A.setvruntime(50);
 
-    Job B('B', 100);
-    B.setId(jobId++);
-    B.updateVRuntime(40);
+    Process B{PID++, 100};
+    B.setvruntime(40);
 
-    Job C('C', 100);
-    C.setId(jobId++);
-    C.updateVRuntime(60);
+    Process C{PID++, 100};
+    C.setvruntime(60);
 
-    Job D('D', 100);
-    D.setId(jobId++);
-    D.updateVRuntime(30);
+    Process D{PID++, 100};
+    D.setvruntime(30);
 
-    Job E('E', 100);
-    E.setId(jobId++);
-    E.updateVRuntime(55);
+    Process E{PID++, 100};
+    E.setvruntime(55);
 
-    Job F('F', 100);
-    F.setId(jobId++);
-    F.updateVRuntime(70);
+    Process F{PID++, 100};
+    F.setvruntime(70);
 
-    Job G('G', 100);
-    G.setId(jobId++);
-    G.updateVRuntime(65);
+    Process G{PID++, 100};
+    G.setvruntime(65);
 
     /*
         ACT
     */
 
-    tree.insert(&A, 1024);
-    tree.insert(&B, 1024);
-    tree.insert(&C, 1024);
-    tree.insert(&D, 1024);
-    tree.insert(&E, 1024);
-    tree.insert(&F, 1024);
-    tree.insert(&G, 1024);
+    tree.insert(&A);
+    tree.insert(&B);
+    tree.insert(&C);
+    tree.insert(&D);
+    tree.insert(&E);
+    tree.insert(&F);
+    tree.insert(&G);
 
     tree.remove(&E);
 
@@ -2872,37 +2822,37 @@ bool testDeleteLeafNodeTriggersRLRotationOnParent()
         ASSERT
     */
 
-    if (root->getJob() != &A)
+    if (root->getProcess() != &A)
     {
         return false;
     }
 
-    if (root->getLeft()->getJob() != &B)
+    if (root->getLeft()->getProcess() != &B)
     {
         return false;
     }
 
-    if (root->getLeft()->getLeft()->getJob() != &D)
+    if (root->getLeft()->getLeft()->getProcess() != &D)
     {
         return false;
     }
 
-    if (root->getRight()->getJob() != &G)
+    if (root->getRight()->getProcess() != &G)
     {
         return false;
     }
 
-    if (root->getRight()->getLeft()->getJob() != &C)
+    if (root->getRight()->getLeft()->getProcess() != &C)
     {
         return false;
     }
 
-    if (root->getRight()->getRight()->getJob() != &F)
+    if (root->getRight()->getRight()->getProcess() != &F)
     {
         return false;
     }
 
-    if (tree.treeSize() != expectedSize)
+    if (tree.getSize() != expectedSize)
     {
         return false;
     }
@@ -2942,53 +2892,46 @@ bool testDeleteRootSuccessorParentBecomesUnbalanced()
         ARRANGE
     */
 
-    unsigned int jobId = 1;
-    unsigned int expectedSize = 6;
-    unsigned int expectedWeight = expectedSize * 1024;
+    int PID = 1;
+    size_t expectedSize = 6;
+    int expectedWeight = expectedSize * 1024;
 
-    BST tree;
+    BST tree{};
 
     // 50, 40, 60, 30, 55, 70, 80
 
-    Job root('r', 100);
-    root.setId(jobId++);
-    root.updateVRuntime(50);
+    Process root{PID++, 100};
+    root.setvruntime(50);
 
-    Job A('A', 100);
-    A.setId(jobId++);
-    A.updateVRuntime(40);
+    Process A{PID++, 100};
+    A.setvruntime(40);
 
-    Job B('B', 100);
-    B.setId(jobId++);
-    B.updateVRuntime(60);
+    Process B{PID++, 100};
+    B.setvruntime(60);
 
-    Job C('C', 100);
-    C.setId(jobId++);
-    C.updateVRuntime(30);
+    Process C{PID++, 100};
+    C.setvruntime(30);
 
-    Job D('D', 100);
-    D.setId(jobId++);
-    D.updateVRuntime(55);
+    Process D{PID++, 100};
+    D.setvruntime(55);
 
-    Job E('E', 100);
-    E.setId(jobId++);
-    E.updateVRuntime(70);
+    Process E{PID++, 100};
+    E.setvruntime(70);
 
-    Job F('F', 100);
-    F.setId(jobId++);
-    F.updateVRuntime(80);
+    Process F{PID++, 100};
+    F.setvruntime(80);
 
     /*
         ACT
     */
 
-    tree.insert(&root, 1024);
-    tree.insert(&A, 1024);
-    tree.insert(&B, 1024);
-    tree.insert(&C, 1024);
-    tree.insert(&D, 1024);
-    tree.insert(&E, 1024);
-    tree.insert(&F, 1024);
+    tree.insert(&root);
+    tree.insert(&A);
+    tree.insert(&B);
+    tree.insert(&C);
+    tree.insert(&D);
+    tree.insert(&E);
+    tree.insert(&F);
 
     tree.remove(&root);
 
@@ -2998,37 +2941,37 @@ bool testDeleteRootSuccessorParentBecomesUnbalanced()
 
     const Node *newRoot = tree.getRoot();
 
-    if (newRoot->getJob() != &D)
+    if (newRoot->getProcess() != &D)
     {
         return false;
     }
 
-    if (newRoot->getLeft()->getJob() != &A)
+    if (newRoot->getLeft()->getProcess() != &A)
     {
         return false;
     }
 
-    if (newRoot->getRight()->getJob() != &E)
+    if (newRoot->getRight()->getProcess() != &E)
     {
         return false;
     }
 
-    if (newRoot->getLeft()->getLeft()->getJob() != &C)
+    if (newRoot->getLeft()->getLeft()->getProcess() != &C)
     {
         return false;
     }
 
-    if (newRoot->getRight()->getLeft()->getJob() != &B)
+    if (newRoot->getRight()->getLeft()->getProcess() != &B)
     {
         return false;
     }
 
-    if (newRoot->getRight()->getRight()->getJob() != &F)
+    if (newRoot->getRight()->getRight()->getProcess() != &F)
     {
         return false;
     }
 
-    if (tree.treeSize() != expectedSize)
+    if (tree.getSize() != expectedSize)
     {
         return false;
     }
@@ -3064,38 +3007,34 @@ bool testDeleteRootImmediateRightSuccessorBecomesUnbalanced()
         ARRANGE
     */
 
-    unsigned int jobId = 1;
-    unsigned int expectedSize = 3;
-    unsigned int expectedWeight = expectedSize * 1024;
+    int PID = 1;
+    size_t expectedSize = 3;
+    int expectedWeight = expectedSize * 1024;
 
-    BST tree;
+    BST tree{};
 
     // 50, 40, 60, 30
 
-    Job root('r', 100);
-    root.setId(jobId++);
-    root.updateVRuntime(50);
+    Process root{PID++, 100};
+    root.setvruntime(50);
 
-    Job A('A', 100);
-    A.setId(jobId++);
-    A.updateVRuntime(40);
+    Process A{PID++, 100};
+    A.setvruntime(40);
 
-    Job B('B', 100);
-    B.setId(jobId++);
-    B.updateVRuntime(60);
+    Process B{PID++, 100};
+    B.setvruntime(60);
 
-    Job C('C', 100);
-    C.setId(jobId++);
-    C.updateVRuntime(30);
+    Process C{PID++, 100};
+    C.setvruntime(30);
 
     /*
         ACT
     */
 
-    tree.insert(&root, 1024);
-    tree.insert(&A, 1024);
-    tree.insert(&B, 1024);
-    tree.insert(&C, 1024);
+    tree.insert(&root);
+    tree.insert(&A);
+    tree.insert(&B);
+    tree.insert(&C);
 
     tree.remove(&root);
 
@@ -3105,22 +3044,22 @@ bool testDeleteRootImmediateRightSuccessorBecomesUnbalanced()
 
     const Node *newRoot = tree.getRoot();
 
-    if (newRoot->getJob() != &A)
+    if (newRoot->getProcess() != &A)
     {
         return false;
     }
 
-    if (newRoot->getLeft()->getJob() != &C)
+    if (newRoot->getLeft()->getProcess() != &C)
     {
         return false;
     }
 
-    if (newRoot->getRight()->getJob() != &B)
+    if (newRoot->getRight()->getProcess() != &B)
     {
         return false;
     }
 
-    if (tree.treeSize() != expectedSize)
+    if (tree.getSize() != expectedSize)
     {
         return false;
     }
@@ -3156,78 +3095,66 @@ bool testDeleteRootDeepSuccessorWithRightChild()
         ARRANGE
     */
 
-    unsigned int jobId = 1;
-    unsigned int expectedSize = 11;
-    unsigned int expectedWeight = expectedSize * 1024;
+    int PID = 1;
+    size_t expectedSize = 11;
+    int expectedWeight = expectedSize * 1024;
 
-    BST tree;
+    BST tree{};
 
     // 50, 40, 60, 30, 45, 58, 70, 25, 56, 59, 80, 57
 
-    Job root('r', 100);
-    root.setId(jobId++);
-    root.updateVRuntime(50);
+    Process root{PID++, 100};
+    root.setvruntime(50);
 
-    Job A('A', 100);
-    A.setId(jobId++);
-    A.updateVRuntime(40);
+    Process A{PID++, 100};
+    A.setvruntime(40);
 
-    Job B('B', 100);
-    B.setId(jobId++);
-    B.updateVRuntime(60);
+    Process B{PID++, 100};
+    B.setvruntime(60);
 
-    Job C('C', 100);
-    C.setId(jobId++);
-    C.updateVRuntime(30);
+    Process C{PID++, 100};
+    C.setvruntime(30);
 
-    Job D('D', 100);
-    D.setId(jobId++);
-    D.updateVRuntime(45);
+    Process D{PID++, 100};
+    D.setvruntime(45);
 
-    Job E('E', 100);
-    E.setId(jobId++);
-    E.updateVRuntime(58);
+    Process E{PID++, 100};
+    E.setvruntime(58);
 
-    Job F('F', 100);
-    F.setId(jobId++);
-    F.updateVRuntime(70);
+    Process F{PID++, 100};
+    F.setvruntime(70);
 
-    Job G('G', 100);
-    G.setId(jobId++);
-    G.updateVRuntime(25);
+    Process G{PID++, 100};
+    G.setvruntime(25);
 
-    Job H('H', 100);
-    H.setId(jobId++);
-    H.updateVRuntime(56);
+    Process H{PID++, 100};
+    H.setvruntime(56);
 
-    Job I('I', 100);
-    I.setId(jobId++);
-    I.updateVRuntime(59);
+    Process I{PID++, 100};
+    I.setvruntime(59);
 
-    Job J('J', 100);
-    J.setId(jobId++);
-    J.updateVRuntime(80);
+    Process J{PID++, 100};
+    J.setvruntime(80);
 
-    Job K('K', 100);
-    K.setId(jobId++);
-    K.updateVRuntime(57);
+    Process K{PID++, 100};
+    K.setvruntime(57);
 
     /*
         ACT
     */
 
-    tree.insert(&root, 1024);
-    tree.insert(&A, 1024);
-    tree.insert(&B, 1024);
-    tree.insert(&C, 1024);
-    tree.insert(&D, 1024);
-    tree.insert(&E, 1024);
-    tree.insert(&F, 1024);
-    tree.insert(&G, 1024);
-    tree.insert(&H, 1024);
-    tree.insert(&I, 1024);
-    tree.insert(&J, 1024);
-    tree.insert(&K, 1024);
+    tree.insert(&root);
+    tree.insert(&A);
+    tree.insert(&B);
+    tree.insert(&C);
+    tree.insert(&D);
+    tree.insert(&E);
+    tree.insert(&F);
+    tree.insert(&G);
+    tree.insert(&H);
+    tree.insert(&I);
+    tree.insert(&J);
+    tree.insert(&K);
 
     tree.remove(&root);
 
@@ -3237,62 +3164,62 @@ bool testDeleteRootDeepSuccessorWithRightChild()
 
     const Node *newRoot = tree.getRoot();
 
-    if (newRoot->getJob() != &H)
+    if (newRoot->getProcess() != &H)
     {
         return false;
     }
 
-    if (newRoot->getLeft()->getJob() != &A)
+    if (newRoot->getLeft()->getProcess() != &A)
     {
         return false;
     }
 
-    if (newRoot->getLeft()->getLeft()->getJob() != &C)
+    if (newRoot->getLeft()->getLeft()->getProcess() != &C)
     {
         return false;
     }
 
-    if (newRoot->getLeft()->getRight()->getJob() != &D)
+    if (newRoot->getLeft()->getRight()->getProcess() != &D)
     {
         return false;
     }
 
-    if (newRoot->getLeft()->getLeft()->getLeft()->getJob() != &G)
+    if (newRoot->getLeft()->getLeft()->getLeft()->getProcess() != &G)
     {
         return false;
     }
 
-    if (newRoot->getRight()->getJob() != &B)
+    if (newRoot->getRight()->getProcess() != &B)
     {
         return false;
     }
 
-    if (newRoot->getRight()->getLeft()->getJob() != &E)
+    if (newRoot->getRight()->getLeft()->getProcess() != &E)
     {
         return false;
     }
 
-    if (newRoot->getRight()->getRight()->getJob() != &F)
+    if (newRoot->getRight()->getRight()->getProcess() != &F)
     {
         return false;
     }
 
-    if (newRoot->getRight()->getLeft()->getRight()->getJob() != &I)
+    if (newRoot->getRight()->getLeft()->getRight()->getProcess() != &I)
     {
         return false;
     }
 
-    if (newRoot->getRight()->getLeft()->getLeft()->getJob() != &K)
+    if (newRoot->getRight()->getLeft()->getLeft()->getProcess() != &K)
     {
         return false;
     }
 
-    if (newRoot->getRight()->getRight()->getRight()->getJob() != &J)
+    if (newRoot->getRight()->getRight()->getRight()->getProcess() != &J)
     {
         return false;
     }
 
-    if (tree.treeSize() != expectedSize)
+    if (tree.getSize() != expectedSize)
     {
         return false;
     }
@@ -3328,58 +3255,50 @@ bool testDeleteRootDeepSuccessorWithNoChild()
         ARRANGE
     */
 
-    unsigned int jobId = 1;
-    unsigned int expectedSize = 7;
-    unsigned int expectedWeight = expectedSize * 1024;
+    int PID = 1;
+    size_t expectedSize = 7;
+    int expectedWeight = expectedSize * 1024;
 
-    BST tree;
+    BST tree{};
 
     // 50, 40, 60, 30, 58, 70, 57, 59
 
-    Job root('r', 100);
-    root.setId(jobId++);
-    root.updateVRuntime(50);
+    Process root{PID++, 100};
+    root.setvruntime(50);
 
-    Job A('A', 100);
-    A.setId(jobId++);
-    A.updateVRuntime(40);
+    Process A{PID++, 100};
+    A.setvruntime(40);
 
-    Job B('B', 100);
-    B.setId(jobId++);
-    B.updateVRuntime(60);
+    Process B{PID++, 100};
+    B.setvruntime(60);
 
-    Job C('C', 100);
-    C.setId(jobId++);
-    C.updateVRuntime(30);
+    Process C{PID++, 100};
+    C.setvruntime(30);
 
-    Job D('D', 100);
-    D.setId(jobId++);
-    D.updateVRuntime(58);
+    Process D{PID++, 100};
+    D.setvruntime(58);
 
-    Job E('E', 100);
-    E.setId(jobId++);
-    E.updateVRuntime(70);
+    Process E{PID++, 100};
+    E.setvruntime(70);
 
-    Job F('F', 100);
-    F.setId(jobId++);
-    F.updateVRuntime(57);
+    Process F{PID++, 100};
+    F.setvruntime(57);
 
-    Job G('G', 100);
-    G.setId(jobId++);
-    G.updateVRuntime(59);
+    Process G{PID++, 100};
+    G.setvruntime(59);
 
     /*
         ACT
     */
 
-    tree.insert(&root, 1024);
-    tree.insert(&A, 1024);
-    tree.insert(&B, 1024);
-    tree.insert(&C, 1024);
-    tree.insert(&D, 1024);
-    tree.insert(&E, 1024);
-    tree.insert(&F, 1024);
-    tree.insert(&G, 1024);
+    tree.insert(&root);
+    tree.insert(&A);
+    tree.insert(&B);
+    tree.insert(&C);
+    tree.insert(&D);
+    tree.insert(&E);
+    tree.insert(&F);
+    tree.insert(&G);
 
     tree.remove(&root);
 
@@ -3389,42 +3308,42 @@ bool testDeleteRootDeepSuccessorWithNoChild()
 
     const Node *newRoot = tree.getRoot();
 
-    if (newRoot->getJob() != &F)
+    if (newRoot->getProcess() != &F)
     {
         return false;
     }
 
-    if (newRoot->getLeft()->getJob() != &A)
+    if (newRoot->getLeft()->getProcess() != &A)
     {
         return false;
     }
 
-    if (newRoot->getLeft()->getLeft()->getJob() != &C)
+    if (newRoot->getLeft()->getLeft()->getProcess() != &C)
     {
         return false;
     }
 
-    if (newRoot->getRight()->getJob() != &B)
+    if (newRoot->getRight()->getProcess() != &B)
     {
         return false;
     }
 
-    if (newRoot->getRight()->getLeft()->getJob() != &D)
+    if (newRoot->getRight()->getLeft()->getProcess() != &D)
     {
         return false;
     }
 
-    if (newRoot->getRight()->getRight()->getJob() != &E)
+    if (newRoot->getRight()->getRight()->getProcess() != &E)
     {
         return false;
     }
 
-    if (newRoot->getRight()->getLeft()->getRight()->getJob() != &G)
+    if (newRoot->getRight()->getLeft()->getRight()->getProcess() != &G)
     {
         return false;
     }
 
-    if (tree.treeSize() != expectedSize)
+    if (tree.getSize() != expectedSize)
     {
         return false;
     }
@@ -3460,53 +3379,46 @@ bool testDeleteRootImmediateRightSuccessorWithSubtree()
         ARRANGE
     */
 
-    unsigned int jobId = 1;
-    unsigned int expectedSize = 6;
-    unsigned int expectedWeight = expectedSize * 1024;
+    int PID = 1;
+    size_t expectedSize = 6;
+    int expectedWeight = expectedSize * 1024;
 
-    BST tree;
+    BST tree{};
 
     // 50, 40, 60, 45, 70, 65, 80
 
-    Job root('r', 100);
-    root.setId(jobId++);
-    root.updateVRuntime(50);
+    Process root{PID++, 100};
+    root.setvruntime(50);
 
-    Job A('A', 100);
-    A.setId(jobId++);
-    A.updateVRuntime(40);
+    Process A{PID++, 100};
+    A.setvruntime(40);
 
-    Job B('B', 100);
-    B.setId(jobId++);
-    B.updateVRuntime(60);
+    Process B{PID++, 100};
+    B.setvruntime(60);
 
-    Job C('C', 100);
-    C.setId(jobId++);
-    C.updateVRuntime(45);
+    Process C{PID++, 100};
+    C.setvruntime(45);
 
-    Job D('D', 100);
-    D.setId(jobId++);
-    D.updateVRuntime(70);
+    Process D{PID++, 100};
+    D.setvruntime(70);
 
-    Job E('E', 100);
-    E.setId(jobId++);
-    E.updateVRuntime(65);
+    Process E{PID++, 100};
+    E.setvruntime(65);
 
-    Job F('F', 100);
-    F.setId(jobId++);
-    F.updateVRuntime(80);
+    Process F{PID++, 100};
+    F.setvruntime(80);
 
     /*
         ACT
     */
 
-    tree.insert(&root, 1024);
-    tree.insert(&A, 1024);
-    tree.insert(&B, 1024);
-    tree.insert(&C, 1024);
-    tree.insert(&D, 1024);
-    tree.insert(&E, 1024);
-    tree.insert(&F, 1024);
+    tree.insert(&root);
+    tree.insert(&A);
+    tree.insert(&B);
+    tree.insert(&C);
+    tree.insert(&D);
+    tree.insert(&E);
+    tree.insert(&F);
 
     tree.remove(&root);
 
@@ -3516,37 +3428,37 @@ bool testDeleteRootImmediateRightSuccessorWithSubtree()
 
     const Node *newRoot = tree.getRoot();
 
-    if (newRoot->getJob() != &B)
+    if (newRoot->getProcess() != &B)
     {
         return false;
     }
 
-    if (newRoot->getLeft()->getJob() != &A)
+    if (newRoot->getLeft()->getProcess() != &A)
     {
         return false;
     }
 
-    if (newRoot->getLeft()->getRight()->getJob() != &C)
+    if (newRoot->getLeft()->getRight()->getProcess() != &C)
     {
         return false;
     }
 
-    if (newRoot->getRight()->getJob() != &D)
+    if (newRoot->getRight()->getProcess() != &D)
     {
         return false;
     }
 
-    if (newRoot->getRight()->getLeft()->getJob() != &E)
+    if (newRoot->getRight()->getLeft()->getProcess() != &E)
     {
         return false;
     }
 
-    if (newRoot->getRight()->getRight()->getJob() != &F)
+    if (newRoot->getRight()->getRight()->getProcess() != &F)
     {
         return false;
     }
 
-    if (tree.treeSize() != expectedSize)
+    if (tree.getSize() != expectedSize)
     {
         return false;
     }
@@ -3582,15 +3494,14 @@ bool testDeleteEmptyTree()
         ARRANGE
     */
 
-    unsigned int jobId = 1;
-    unsigned int expectedSize = 0;
-    unsigned int expectedWeight = 0;
+    int PID = 1;
+    size_t expectedSize = 0;
+    int expectedWeight = 0;
 
-    BST tree;
+    BST tree{};
 
-    Job root('r', 100);
-    root.setId(jobId++);
-    root.updateVRuntime(50);
+    Process root{PID++, 100};
+    root.setvruntime(50);
 
     /*
         ACT
@@ -3607,7 +3518,7 @@ bool testDeleteEmptyTree()
         return false;
     }
 
-    if (tree.treeSize() != expectedSize)
+    if (tree.getSize() != expectedSize)
     {
         return false;
     }
@@ -3643,21 +3554,20 @@ bool testDeleteRootWithNoChildren()
         ARRANGE
     */
 
-    unsigned int jobId = 1;
-    unsigned int expectedSize = 0;
-    unsigned int expectedWeight = 0;
+    int PID = 1;
+    size_t expectedSize = 0;
+    int expectedWeight = 0;
 
-    BST tree;
+    BST tree{};
 
-    Job root('r', 100);
-    root.setId(jobId++);
-    root.updateVRuntime(50);
+    Process root{PID++, 100};
+    root.setvruntime(50);
 
     /*
         ACT
     */
 
-    tree.insert(&root, 1024);
+    tree.insert(&root);
     tree.remove(&root);
 
     /*
@@ -3669,7 +3579,7 @@ bool testDeleteRootWithNoChildren()
         return false;
     }
 
-    if (tree.treeSize() != expectedSize)
+    if (tree.getSize() != expectedSize)
     {
         return false;
     }
@@ -3705,38 +3615,36 @@ bool testDeleteRootWithRightChild()
         ARRANGE
     */
 
-    unsigned int jobId = 1;
-    unsigned int expectedSize = 1;
-    unsigned int expectedWeight = 1024;
+    int PID = 1;
+    size_t expectedSize = 1;
+    int expectedWeight = 1024;
 
-    BST tree;
+    BST tree{};
 
-    Job root('r', 100);
-    root.setId(jobId++);
-    root.updateVRuntime(50);
+    Process root{PID++, 100};
+    root.setvruntime(50);
 
-    Job B('B', 100);
-    B.setId(jobId++);
-    B.updateVRuntime(60);
+    Process B{PID++, 100};
+    B.setvruntime(60);
 
     /*
         ACT
     */
 
-    tree.insert(&root, 1024);
-    tree.insert(&B, 1024);
+    tree.insert(&root);
+    tree.insert(&B);
     tree.remove(&root);
 
     /*
         ASSERT
     */
 
-    if (tree.getRoot()->getJob() != &B)
+    if (tree.getRoot()->getProcess() != &B)
     {
         return false;
     }
 
-    if (tree.treeSize() != expectedSize)
+    if (tree.getSize() != expectedSize)
     {
         return false;
     }
@@ -3772,38 +3680,36 @@ bool testDeleteRootWithLeftChild()
         ARRANGE
     */
 
-    unsigned int jobId = 1;
-    unsigned int expectedSize = 1;
-    unsigned int expectedWeight = 1024;
+    int PID = 1;
+    size_t expectedSize = 1;
+    int expectedWeight = 1024;
 
-    BST tree;
+    BST tree{};
 
-    Job root('r', 100);
-    root.setId(jobId++);
-    root.updateVRuntime(50);
+    Process root{PID++, 100};
+    root.setvruntime(50);
 
-    Job B('B', 100);
-    B.setId(jobId++);
-    B.updateVRuntime(40);
+    Process B{PID++, 100};
+    B.setvruntime(40);
 
     /*
         ACT
     */
 
-    tree.insert(&root, 1024);
-    tree.insert(&B, 1024);
+    tree.insert(&root);
+    tree.insert(&B);
     tree.remove(&root);
 
     /*
         ASSERT
     */
 
-    if (tree.getRoot()->getJob() != &B)
+    if (tree.getRoot()->getProcess() != &B)
     {
         return false;
     }
 
-    if (tree.treeSize() != expectedSize)
+    if (tree.getSize() != expectedSize)
     {
         return false;
     }
@@ -3839,48 +3745,45 @@ bool testDeleteRootWithTwoChildrenOnly()
         ARRANGE
     */
 
-    unsigned int jobId = 1;
-    unsigned int expectedSize = 2;
-    unsigned int expectedWeight = expectedSize * 1024;
+    int PID = 1;
+    size_t expectedSize = 2;
+    int expectedWeight = expectedSize * 1024;
 
-    BST tree;
+    BST tree{};
 
-    Job root('r', 100);
-    root.setId(jobId++);
-    root.updateVRuntime(50);
+    Process root{PID++, 100};
+    root.setvruntime(50);
 
-    Job B('B', 100);
-    B.setId(jobId++);
-    B.updateVRuntime(40);
+    Process B{PID++, 100};
+    B.setvruntime(40);
 
-    Job C('C', 100);
-    C.setId(jobId++);
-    C.updateVRuntime(60);
+    Process C{PID++, 100};
+    C.setvruntime(60);
 
     /*
         ACT
     */
 
-    tree.insert(&root, 1024);
-    tree.insert(&B, 1024);
-    tree.insert(&C, 1024);
+    tree.insert(&root);
+    tree.insert(&B);
+    tree.insert(&C);
     tree.remove(&root);
 
     /*
         ASSERT
     */
 
-    if (tree.getRoot()->getJob() != &C)
+    if (tree.getRoot()->getProcess() != &C)
     {
         return false;
     }
 
-    if (tree.getRoot()->getLeft()->getJob() != &B)
+    if (tree.getRoot()->getLeft()->getProcess() != &B)
     {
         return false;
     }
 
-    if (tree.treeSize() != expectedSize)
+    if (tree.getSize() != expectedSize)
     {
         return false;
     }
@@ -3921,15 +3824,15 @@ bool testDeleteLargeNumberOfNodesRandomly()
     */
 
     size_t numberOfJobs = 10000;
-    unsigned int expectedSize = 1250;
-    unsigned int expectedWeight = expectedSize * 1024;
+    size_t expectedSize = 1250;
+    int expectedWeight = expectedSize * 1024;
 
-    BST tree;
+    BST tree{};
 
     auto jobs = generate(numberOfJobs);
     size_t n = numberOfJobs - expectedSize;
 
-    std::vector<Job *> jobPointers;
+    std::vector<Process *> pptrs;
 
     /*
         ACT
@@ -3937,22 +3840,22 @@ bool testDeleteLargeNumberOfNodesRandomly()
 
     for (auto &job : jobs)
     {
-        tree.insert(&job, 1024);
-        jobPointers.push_back(&job);
+        tree.insert(&job);
+        pptrs.push_back(&job);
     }
 
-    shuffleContainer(jobPointers, 0, jobPointers.size() - 1);
+    shuffleContainer(pptrs, 0, pptrs.size() - 1);
 
     for (size_t i = 0; i < n; ++i)
     {
-        tree.remove(jobPointers[i]);
+        tree.remove(pptrs[i]);
     }
 
     /*
         ASSERT
     */
 
-    if (tree.treeSize() != expectedSize)
+    if (tree.getSize() != expectedSize)
     {
         return false;
     }
@@ -3989,10 +3892,10 @@ bool testDeleteHalfTheNodesInsertedWithIdenticalVruntimes()
     */
 
     size_t numberOfJobs = 5000;
-    unsigned int expectedSize = 2500;
-    unsigned int expectedWeight = expectedSize * 1024;
+    size_t expectedSize = 2500;
+    int expectedWeight = expectedSize * 1024;
 
-    BST tree;
+    BST tree{};
 
     auto jobs = generate(numberOfJobs, false);
     size_t n = jobs.size() / 2;
@@ -4003,7 +3906,7 @@ bool testDeleteHalfTheNodesInsertedWithIdenticalVruntimes()
 
     for (auto &job : jobs)
     {
-        tree.insert(&job, 1024);
+        tree.insert(&job);
     }
 
     for (size_t i = 0; i < n; ++i)
@@ -4015,7 +3918,7 @@ bool testDeleteHalfTheNodesInsertedWithIdenticalVruntimes()
         ASSERT
     */
 
-    if (tree.treeSize() != expectedSize)
+    if (tree.getSize() != expectedSize)
     {
         return false;
     }
@@ -4052,10 +3955,10 @@ bool testDeleteNodesWithIdenticalVruntimes()
     */
 
     size_t numberOfJobs = 1000;
-    unsigned int expectedSize = 0;
-    unsigned int expectedWeight = 0;
+    size_t expectedSize = 0;
+    int expectedWeight = 0;
 
-    BST tree;
+    BST tree{};
 
     auto jobs = generate(numberOfJobs, false);
 
@@ -4065,7 +3968,7 @@ bool testDeleteNodesWithIdenticalVruntimes()
 
     for (auto &job : jobs)
     {
-        tree.insert(&job, 1024);
+        tree.insert(&job);
     }
 
     for (auto &job : jobs)
@@ -4077,7 +3980,7 @@ bool testDeleteNodesWithIdenticalVruntimes()
         ASSERT
     */
 
-    if (tree.treeSize() != expectedSize)
+    if (tree.getSize() != expectedSize)
     {
         return false;
     }
@@ -4114,10 +4017,10 @@ bool testDeleteHalfTheNodesInserted()
     */
 
     size_t numberOfJobs = 5000;
-    unsigned int expectedSize = 2500;
-    unsigned int expectedWeight = expectedSize * 1024;
+    size_t expectedSize = 2500;
+    int expectedWeight = expectedSize * 1024;
 
-    BST tree;
+    BST tree{};
 
     auto jobs = generate(numberOfJobs);
     size_t n = jobs.size() / 2;
@@ -4128,7 +4031,7 @@ bool testDeleteHalfTheNodesInserted()
 
     for (auto &job : jobs)
     {
-        tree.insert(&job, 1024);
+        tree.insert(&job);
     }
 
     for (size_t i = 0; i < n; ++i)
@@ -4140,7 +4043,7 @@ bool testDeleteHalfTheNodesInserted()
         ASSERT
     */
 
-    if (tree.treeSize() != expectedSize)
+    if (tree.getSize() != expectedSize)
     {
         return false;
     }
@@ -4177,10 +4080,10 @@ bool testDeleteAllNodesReverseOrderOfInsertion()
     */
 
     size_t numberOfJobs = 1000;
-    unsigned int expectedSize = 0;
-    unsigned int expectedWeight = 0;
+    size_t expectedSize = 0;
+    int expectedWeight = 0;
 
-    BST tree;
+    BST tree{};
 
     auto jobs = generate(numberOfJobs);
     size_t n = jobs.size();
@@ -4191,7 +4094,7 @@ bool testDeleteAllNodesReverseOrderOfInsertion()
 
     for (auto &job : jobs)
     {
-        tree.insert(&job, 1024);
+        tree.insert(&job);
     }
 
     for (int i = static_cast<int>(n) - 1; i >= 0; --i)
@@ -4203,7 +4106,7 @@ bool testDeleteAllNodesReverseOrderOfInsertion()
         ASSERT
     */
 
-    if (tree.treeSize() != expectedSize)
+    if (tree.getSize() != expectedSize) // FAILED
     {
         return false;
     }
@@ -4230,6 +4133,11 @@ bool testDeleteAllNodesReverseOrderOfInsertion()
         return false;
     }
 
+    if (tree.getMin() != nullptr)
+    {
+        return false;
+    }
+
     return true;
 }
 
@@ -4240,10 +4148,10 @@ bool testDeleteAllNodesSameOrderOfInsertion()
     */
 
     size_t numberOfJobs = 1000;
-    unsigned int expectedSize = 0;
-    unsigned int expectedWeight = 0;
+    size_t expectedSize = 0;
+    int expectedWeight = 0;
 
-    BST tree;
+    BST tree{};
 
     auto jobs = generate(numberOfJobs);
 
@@ -4253,7 +4161,7 @@ bool testDeleteAllNodesSameOrderOfInsertion()
 
     for (auto &job : jobs)
     {
-        tree.insert(&job, 1024);
+        tree.insert(&job);
     }
 
     for (auto &job : jobs)
@@ -4265,7 +4173,7 @@ bool testDeleteAllNodesSameOrderOfInsertion()
         ASSERT
     */
 
-    if (tree.treeSize() != expectedSize)
+    if (tree.getSize() != expectedSize)
     {
         return false;
     }

@@ -25,7 +25,7 @@ int ValidateTree::checkBalanceAndParentPointers(const Node *root, const Node *ex
     return 1 + std::max(left, right);
 }
 
-void ValidateTree::checkInOrderAscending(const std::vector<std::pair<unsigned int, unsigned int>> &nodes, validationResult &result)
+void ValidateTree::checkInOrderAscending(const std::vector<std::pair<int, int>> &nodes, validationResult &result)
 {
     for (size_t i = 1; i < nodes.size(); ++i)
     {

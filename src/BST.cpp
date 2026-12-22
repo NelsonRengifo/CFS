@@ -1,8 +1,6 @@
 #include "BST.h"
 
-// WARNING: You must update a node's vruntime when the job's vruntime changes.
-
-Node::Node(Job *job, unsigned int weight) : job(job), vruntime(job->getvruntime()), weight(weight), left(nullptr), right(nullptr), parent(nullptr) {}
+Node::Node(Process *pptr, int weight) : pptr(pptr), vruntime(pptr->getvruntime()), weight(weight), left(nullptr), right(nullptr), parent(nullptr) {}
 
 void Node::setParent(Node *parent)
 {
@@ -34,24 +32,24 @@ Node *Node::getRight() const
     return right.get();
 }
 
-unsigned int Node::getWeight() const
+int Node::getWeight() const
 {
     return weight;
 }
 
-unsigned int Node::getvruntime() const
+int Node::getvruntime() const
 {
     return vruntime;
 }
 
-unsigned int Node::getJobId() const
+int Node::getProcessId() const
 {
-    return job->getId();
+    return pptr->getPID();
 }
 
-Job *Node::getJob() const
+Process *Node::getProcess() const
 {
-    return job;
+    return pptr;
 }
 
 std::unique_ptr<Node> &Node::getLeftOwner()
@@ -64,7 +62,7 @@ std::unique_ptr<Node> &Node::getRightOwner()
     return right;
 }
 
-BST::BST() : root(nullptr), totalWeight(0), size(0) {}
+BST::BST() : root(nullptr), totalWeight(0), size(0), min(nullptr) {}
 
 int BST::height(const Node *node) const
 {
@@ -81,21 +79,21 @@ int BST::balanceFactor(const Node *node) const
     return height(node->getLeft()) - height(node->getRight());
 }
 
-Direction BST::compare(const Job *job, const Node *currNode) const
+Direction BST::compare(const Process *pptr, const Node *currNode) const
 {
-    if (job->getvruntime() < currNode->getvruntime())
+    if (pptr->getvruntime() < currNode->getvruntime())
     {
         return Direction::LEFT;
     }
 
-    else if (job->getvruntime() > currNode->getvruntime())
+    else if (pptr->getvruntime() > currNode->getvruntime())
     {
         return Direction::RIGHT;
     }
 
     else
     {
-        if (job->getId() < currNode->getJobId())
+        if (pptr->getPID() < currNode->getProcessId())
         {
             return Direction::LEFT;
         }
@@ -107,9 +105,9 @@ Direction BST::compare(const Job *job, const Node *currNode) const
     }
 }
 
-void BST::insert(Job *job, const unsigned int weight)
+void BST::insert(Process *pptr)
 {
-    std::unique_ptr<Node> node = std::make_unique<Node>(job, weight);
+    std::unique_ptr<Node> node = std::make_unique<Node>(pptr, pptr->getWeight());
 
     totalWeight += node->getWeight();
     ++size;
@@ -117,6 +115,7 @@ void BST::insert(Job *job, const unsigned int weight)
     if (!root)
     {
         root = std::move(node);
+        min = root.get();
         return;
     }
 
@@ -127,7 +126,7 @@ void BST::insert(Job *job, const unsigned int weight)
     {
         parent = curr;
 
-        Direction direction = compare(node->getJob(), curr);
+        Direction direction = compare(node->getProcess(), curr);
 
         if (direction == Direction::LEFT)
         {
@@ -140,7 +139,7 @@ void BST::insert(Job *job, const unsigned int weight)
         }
     }
 
-    Direction direction = compare(node->getJob(), parent);
+    Direction direction = compare(node->getProcess(), parent);
 
     // Use parent to obtain curr node again (currently nullptr)
     if (direction == Direction::LEFT)
@@ -158,6 +157,11 @@ void BST::insert(Job *job, const unsigned int weight)
     }
 
     balanceTree(curr);
+
+    if (min->getLeft())
+    {
+        min = min->getLeft();
+    }
 }
 
 // RR or RL rotation
@@ -339,8 +343,9 @@ Rotation BST::rotation(const Node *node, const int factor) const
     }
 }
 
-bool BST::remove(const Job *job)
+bool BST::remove(const Process *pptr)
 {
+
     // 3 CASES: LEAF NODE, ONE CHILD, TWO CHILDREN (SUCCESSOR)
 
     if (!root)
@@ -348,14 +353,34 @@ bool BST::remove(const Job *job)
         return false;
     }
 
+    /* Track new min */
+
+    if (min == nullptr)
+    {
+        throw std::logic_error("dereferencing min while null");
+    }
+
+    if (min->getProcess() == pptr)
+    {
+        if (min->getRight())
+        {
+            min = min->getRight();
+        }
+
+        else
+        {
+            min = min->getParent();
+        }
+    }
+
     Node *curr = root.get();
     Node *parent = nullptr;
 
-    while (curr && curr->getJob() != job)
+    while (curr && curr->getProcess() != pptr)
     {
         parent = curr;
 
-        Direction direction = compare(job, curr);
+        Direction direction = compare(pptr, curr);
 
         if (direction == Direction::LEFT)
         {
@@ -368,7 +393,7 @@ bool BST::remove(const Job *job)
         }
     }
 
-    if (!curr) // JOB NOT FOUND
+    if (!curr) // Process NOT FOUND
     {
         return false;
     }
@@ -590,26 +615,14 @@ bool BST::remove(const Job *job)
     return true;
 }
 
-Job *BST::min() const
+std::vector<std::pair<int, int>> BST::inOrder() const
 {
-    const Node *curr = root.get();
-
-    while (curr->getLeft())
-    {
-        curr = curr->getLeft();
-    }
-
-    return curr->getJob();
-}
-
-std::vector<std::pair<unsigned int, unsigned int>> BST::inOrder() const
-{
-    std::vector<std::pair<unsigned int, unsigned int>> vruntimes;
+    std::vector<std::pair<int, int>> vruntimes;
     DFS(vruntimes, root.get());
     return vruntimes;
 }
 
-void BST::DFS(std::vector<std::pair<unsigned int, unsigned int>> &vruntimes, const Node *node) const
+void BST::DFS(std::vector<std::pair<int, int>> &vruntimes, const Node *node) const
 {
     // LEFT -> ROOT -> RIGHT
 
@@ -619,11 +632,11 @@ void BST::DFS(std::vector<std::pair<unsigned int, unsigned int>> &vruntimes, con
     }
 
     DFS(vruntimes, node->getLeft());
-    vruntimes.push_back({node->getJobId(), node->getvruntime()});
+    vruntimes.push_back({node->getProcessId(), node->getvruntime()});
     DFS(vruntimes, node->getRight());
 }
 
-unsigned int BST::getTotalWeight() const
+int BST::getTotalWeight() const
 {
     return totalWeight;
 }
@@ -672,7 +685,44 @@ void BST::balanceTree(Node *node)
     }
 }
 
-std::size_t BST::treeSize() const
+bool BST::contains(const Process *pptr) const
+{
+    const Node *root = getRoot();
+
+    while (root)
+    {
+        if (root->getvruntime() == pptr->getvruntime() && root->getProcessId() == pptr->getPID())
+        {
+            return true;
+        }
+
+        Direction dir = compare(pptr, root);
+
+        if (dir == Direction::LEFT)
+        {
+            root = root->getLeft();
+        }
+
+        else
+        {
+            root = root->getRight();
+        }
+    }
+
+    return false;
+}
+
+Process *BST::getMin() const
+{
+    if (min)
+    {
+        return min->getProcess();
+    }
+
+    return nullptr;
+}
+
+std::size_t BST::getSize() const
 {
     return size;
 }

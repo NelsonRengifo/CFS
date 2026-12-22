@@ -18,9 +18,6 @@ TODO:
 
 | 9 | Networking and concurrency (extension): TCP, threads, synchronization, producer-consumer patterns
 
-Optimization features:
-    - Add a pointer to BST that tracks the next runnable job for O(1) look up time
 
 CURRENT:
-    - | 1 |
-    
+    - | 2 |

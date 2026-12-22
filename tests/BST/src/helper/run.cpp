@@ -1,10 +1,19 @@
 #include "../../include/run.h"
 #include "../../include/removeSuite.h"
 #include "../../include/insertSuite.h"
+
 #include <iostream>
 
 // Add new tests here
 std::unordered_map<std::string, Test> Runner::tests = {
+    {"testNonExistingNodeIsNotFound", {"testNonExistingNodeIsNotFound", testNonExistingNodeIsNotFound}},
+    {"testExistingNodeIsFound", {"testExistingNodeIsFound", testExistingNodeIsFound}},
+    {"testMultipleInsertionsWithIdenticalVruntimesMaintainsMin", {"testMultipleInsertionsWithIdenticalVruntimesMaintainsMin", testMultipleInsertionsWithIdenticalVruntimesMaintainsMin}},
+    {"testMultipleInsertionsInAscendingOrderMaintainMin", {"testMultipleInsertionsInAscendingOrderMaintainMin", testMultipleInsertionsInAscendingOrderMaintainMin}},
+    {"testMultipleInsertionsInDescendingOrderUpdatesMin", {"testMultipleInsertionsInDescendingOrderUpdatesMin", testMultipleInsertionsInDescendingOrderUpdatesMin}},
+    {"testDeleteMinDeepInTreeWithChild", {"testDeleteMinDeepInTreeWithChild", testDeleteMinDeepInTreeWithChild}},
+    {"testDeleteMinDeepInTree", {"testDeleteMinDeepInTree", testDeleteMinDeepInTree}},
+    {"testDeleteMinWhenMinIsRoot", {"testDeleteMinWhenMinIsRoot", testDeleteMinWhenMinIsRoot}},
     {"testDeleteLargeNumberOfNodesRandomly", {"testDeleteLargeNumberOfNodesRandomly", testDeleteLargeNumberOfNodesRandomly}},
     {"testDeleteHalfTheNodesInsertedWithIdenticalVruntimes", {"testDeleteHalfTheNodesInsertedWithIdenticalVruntimes", testDeleteHalfTheNodesInsertedWithIdenticalVruntimes}},
     {"testDeleteNodesWithIdenticalVruntimes", {"testDeleteNodesWithIdenticalVruntimes", testDeleteNodesWithIdenticalVruntimes}},
